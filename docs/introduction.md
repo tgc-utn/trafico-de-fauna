@@ -24,9 +24,9 @@ A lo largo del sitio se explica brevemente cada uno.
 
 2012 - Equipo original ([Educ.ar](https://www.educ.ar/)):
 
-- [Matías Leone](https://github.com/leonematias): líder técnico y programador del framework gráfico
-- [Lucio Moya](https://github.com/DNAngeluS): programador senior de la inteligencia artificial de los enemigos
-- Juan Nahuel “Otti” Novelletto: artista conceptual, diseñador, modelador y animador 3D
+- Matías Leone: líder técnico y programador del framework gráfico ([GitHub](https://github.com/leonematias), [LinkedIn](https://www.linkedin.com/in/leonematias))
+- Lucio Moya: programador senior de la inteligencia artificial de los enemigos ([GitHub](https://github.com/DNAngeluS), [LinkedIn](https://www.linkedin.com/in/luciomf))
+- Juan Nahuel Novelletto: artista conceptual, diseñador, modelador y animador 3D ([LinkedIn](https://www.linkedin.com/in/juannovelletto))
 - Federico Segovia: diseñador de jugabilidad y guionista
 - Santiago Ruiz Díaz: compositor de la música y los efectos de sonido
 
@@ -36,6 +36,6 @@ Fecha de lanzamiento: 18/04/2012
 
 2023 - Equipo actual ([TGC-UTN](https://www.tgcutn.com.ar/)):
 
-- [René Juan Rico Mendoza](https://github.com/rejurime): restaurador de código
+- René Juan Rico Mendoza: restaurador de código ([GitHub](https://github.com/rejurime), [LinkedIn](https://www.linkedin.com/in/renejuanricomendoza))
 
 > *“Recuperamos una joyita perdida para volver a conectarnos.”*

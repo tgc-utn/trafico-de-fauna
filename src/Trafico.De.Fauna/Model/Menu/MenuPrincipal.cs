@@ -183,7 +183,7 @@ namespace Trafico.De.Fauna.Model.Menu
                 //Salir
                 else if (currentOption == 2)
                 {
-                    Application.Exit();
+                    GameModel.instance.currentGameMode = GameMode.GameExit;
                 }
             }
         }
