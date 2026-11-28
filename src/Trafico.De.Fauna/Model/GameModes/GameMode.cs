@@ -12,6 +12,7 @@
         LoadingLevel,
         LoadingSector,
         GameOver,
-        GameWin
+        GameWin,
+        GameExit
     }
 }

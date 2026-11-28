@@ -20,6 +20,7 @@ along with "Trafico de Fauna".  If not, see <http://www.gnu.org/licenses/>.
 using System;
 using System.Threading;
 using System.Windows.Forms;
+using Microsoft.DirectX.Direct3D;
 using TGC.Core.Direct3D;
 using TGC.Core.Example;
 using TGC.Core.Input;
@@ -81,7 +82,13 @@ namespace Trafico.De.Fauna.Form
 
             //Focus panel3D
             panel3D.Focus();
+        }
 
+        /// <summary>
+        ///     Se mostro el form por primera vez
+        /// </summary>
+        private void MainForm_Shown(object sender, EventArgs e)
+        {
             //Inicio el ciclo de Render
             InitRenderLoop();
         }
@@ -107,6 +114,19 @@ namespace Trafico.De.Fauna.Form
 
             //Inicio Device
             D3DDevice.Instance.InitializeD3DDevice(panel3D);
+
+            //Compatibilidad con el TgcViewer original, que creaba el Device sin antialiasing (multisample).
+            //TGC.Core lo activa si la placa lo soporta, pero el juego dibuja la escena en un render target sin
+            //multisample (PostProcessEffects) usando el depth buffer del Device, y en Direct3D 9 los dos tienen que
+            //coincidir: en placas NVIDIA no se dibujaban el personaje y parte del nivel.
+            //Se hace antes de crear cualquier recurso de video, porque el Reset los invalidaria.
+            var presentParameters = D3DDevice.Instance.Device.PresentationParameters;
+            presentParameters.MultiSample = MultiSampleType.None;
+            D3DDevice.Instance.Device.Reset(presentParameters);
+
+            //Compatibilidad con el TgcViewer original, que siempre activaba los point sprites.
+            //TGC.Core solo lo hace con ParticlesEnabled y sin ellos no se ven las particulas.
+            D3DDevice.Instance.ParticlesEnabled = true;
 
             //Inicio inputs
             Input = new TgcD3dInput();
@@ -146,6 +166,11 @@ namespace Trafico.De.Fauna.Form
                         if (ApplicationActive())
                         {
                             Modelo.Tick();
+
+                            if (GameModel.instance.currentGameMode == GameMode.GameExit)
+                            {
+                                Close();
+                            }
                         }
                         else
                         {
