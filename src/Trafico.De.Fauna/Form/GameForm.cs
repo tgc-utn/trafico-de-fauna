@@ -82,7 +82,13 @@ namespace Trafico.De.Fauna.Form
 
             //Focus panel3D
             panel3D.Focus();
+        }
 
+        /// <summary>
+        ///     Se mostro el form por primera vez
+        /// </summary>
+        private void MainForm_Shown(object sender, EventArgs e)
+        {
             //Inicio el ciclo de Render
             InitRenderLoop();
         }
