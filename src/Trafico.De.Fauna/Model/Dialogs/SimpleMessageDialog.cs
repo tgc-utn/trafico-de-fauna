@@ -32,18 +32,24 @@ namespace Trafico.De.Fauna.Model.Dialogs
     /// </summary>
     public class SimpleMessageDialog
     {
+        //Texto, separado del borde del fondo
+        private const float FONT_SIZE = 20;
+        private const int TEXT_MARGIN = 10;
+        private const int TEXT_TOP = 16;
+        private static readonly Color TEXT_COLOR = Color.FromArgb(252, 250, 114);
+
         private readonly GameSprite background;
         private readonly Drawer2D drawer2D;
         private readonly TGCText2D text2d;
 
-        public SimpleMessageDialog(Device device)
+        public SimpleMessageDialog(Device device, GameScreen gameScreen)
         {
-            var width = device.Viewport.Width;
-            var height = device.Viewport.Height;
+            var width = GameScreen.Width;
+            var height = GameScreen.Height;
             var dialogPath = GameModel.instance.gameConfig.menuPath + "Dialogs\\";
 
             //Fondo del cuadro de texto
-            drawer2D = new Drawer2D(device);
+            drawer2D = new Drawer2D(device, gameScreen);
             background = new GameSprite();
             background.Texture = TGCTexture.CreateTexture(device, dialogPath + "backgroundSimpleMessage.png");
             var textureWidth = background.Texture.Width;
@@ -53,12 +59,14 @@ namespace Trafico.De.Fauna.Model.Dialogs
             //Cuadro de texto
             text2d = new TGCText2D();
             text2d.Color = Color.White;
-            var font = GameFonts.JungleFever(20);
+            var font = GameFonts.JungleFever(FONT_SIZE, gameScreen);
             text2d.changeFont(font);
-            text2d.Position = new Point((int)background.Position.X + 10, (int)background.Position.Y + 16);
+            text2d.Position = gameScreen.ToScreen(new Point((int)background.Position.X + TEXT_MARGIN,
+                (int)background.Position.Y + TEXT_TOP));
             text2d.Align = TGCText2D.TextAlign.CENTER;
-            text2d.Color = Color.FromArgb(252, 250, 114);
-            text2d.Size = new Size(textureWidth - 20, textureHeight - 20);
+            text2d.Color = TEXT_COLOR;
+            text2d.Size =
+                gameScreen.ToScreen(new Size(textureWidth - 2 * TEXT_MARGIN, textureHeight - 2 * TEXT_MARGIN));
         }
 
         /// <summary>

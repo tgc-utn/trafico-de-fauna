@@ -29,6 +29,11 @@ namespace Trafico.De.Fauna.Model.GameModes
     /// </summary>
     public class Transiciones
     {
+        //Tiempo que se muestra cada pantalla
+        private const float LOADING_SECTOR_SECONDS = 0;
+        private const float GAME_OVER_SECONDS = 5f;
+        private const float GAME_WIN_SECONDS = 10f;
+
         private readonly GameSprite backgroundGameOver;
         private readonly GameSprite backgroundGameWin;
         private readonly Drawer2D drawer2D;
@@ -36,9 +41,9 @@ namespace Trafico.De.Fauna.Model.GameModes
         private readonly Temporizador temporizadorGameWin;
         private readonly Temporizador temporizadorLoadingSector;
 
-        public Transiciones(Device device)
+        public Transiciones(Device device, GameScreen gameScreen)
         {
-            drawer2D = new Drawer2D(device);
+            drawer2D = new Drawer2D(device, gameScreen);
             temporizadorLoadingSector = new Temporizador();
             temporizadorGameOver = new Temporizador();
             temporizadorGameWin = new Temporizador();
@@ -47,15 +52,17 @@ namespace Trafico.De.Fauna.Model.GameModes
 
             //Background game over
             backgroundGameOver = new GameSprite();
-            var d3dTextureGameOver = TextureLoader.FromFile(device, menuPath + "gameover_background.jpg", 1024, 600, 1,
-                Usage.None, Format.R8G8B8, Pool.Default, Filter.None, Filter.None, 0);
+            var d3dTextureGameOver = TextureLoader.FromFile(device, menuPath + "gameover_background.jpg",
+                GameScreen.Width, GameScreen.Height, 1, Usage.None, Format.R8G8B8, Pool.Default, Filter.None,
+                Filter.None, 0);
             backgroundGameOver.Texture = TGCTexture.CreateTexture(device, "gameover_background",
                 menuPath + "gameover_background.jpg", d3dTextureGameOver);
 
             //Background game win
             backgroundGameWin = new GameSprite();
-            var d3dTextureGameWin = TextureLoader.FromFile(device, menuPath + "gamewin_background.jpg", 1024, 600, 1,
-                Usage.None, Format.R8G8B8, Pool.Default, Filter.None, Filter.None, 0);
+            var d3dTextureGameWin = TextureLoader.FromFile(device, menuPath + "gamewin_background.jpg",
+                GameScreen.Width, GameScreen.Height, 1, Usage.None, Format.R8G8B8, Pool.Default, Filter.None,
+                Filter.None, 0);
             backgroundGameWin.Texture = TGCTexture.CreateTexture(device, "gamewin_background",
                 menuPath + "gamewin_background.jpg", d3dTextureGameWin);
         }
@@ -63,7 +70,7 @@ namespace Trafico.De.Fauna.Model.GameModes
         public void initLoadingSector()
         {
             //temporizadorLoadingSector.setValues(0.2f);
-            temporizadorLoadingSector.setValues(0);
+            temporizadorLoadingSector.setValues(LOADING_SECTOR_SECONDS);
         }
 
         public void renderLoadingSector()
@@ -80,7 +87,7 @@ namespace Trafico.De.Fauna.Model.GameModes
 
         public void initGameOver()
         {
-            temporizadorGameOver.setValues(5f);
+            temporizadorGameOver.setValues(GAME_OVER_SECONDS);
             GameModel.instance.sonidos.game_over.Play();
         }
 
@@ -99,7 +106,7 @@ namespace Trafico.De.Fauna.Model.GameModes
 
         public void initGameWin()
         {
-            temporizadorGameWin.setValues(10f);
+            temporizadorGameWin.setValues(GAME_WIN_SECONDS);
             GameModel.instance.sonidos.game_win.Play();
         }
 

@@ -30,13 +30,15 @@ namespace Trafico.De.Fauna.Model.Menu
     {
         private Device d3dDevice;
         private readonly Sprite DxSprite;
+        private readonly GameScreen gameScreen;
         private readonly Line line;
 
         private readonly CustomVertex.PositionColoredTextured[] LineVertexData =
             new CustomVertex.PositionColoredTextured[2];
 
-        public Drawer2D(Device device)
+        public Drawer2D(Device device, GameScreen gameScreen)
         {
+            this.gameScreen = gameScreen;
             DxSprite = new Sprite(device);
             line = new Line(device);
         }
@@ -65,7 +67,7 @@ namespace Trafico.De.Fauna.Model.Menu
         {
             if (sprite.Enabled)
             {
-                DxSprite.Transform = sprite.TransformationMatrix;
+                DxSprite.Transform = sprite.TransformationMatrix * gameScreen.Transform;
                 DxSprite.Draw(sprite.Texture.D3DTexture, sprite.SrcRect, TGCVector3.Empty, TGCVector3.Empty,
                     sprite.Color);
             }

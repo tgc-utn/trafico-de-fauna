@@ -11,6 +11,7 @@
     <AssemblyName>Trafico.De.Fauna</AssemblyName>
     <StartupObject>Trafico.De.Fauna.Program</StartupObject>
     <ApplicationIcon>Icon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
     <Win32Resource>
     </Win32Resource>
     <FileUpgradeFlags>
@@ -101,8 +102,10 @@
     </Compile>
     <Compile Include="Model\DebugTools\TextureMemory.cs" />
     <Compile Include="Model\GameModes\GameMode.cs" />
+    <Compile Include="Model\WindowMode.cs" />
     <Compile Include="Model\GameModel.cs" />
     <Compile Include="Model\Menu\GameFonts.cs" />
+    <Compile Include="Model\Menu\GameScreen.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Form\GameForm.resx">
@@ -123,6 +126,7 @@
       <DependentUpon>ErrorWindow.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="app.config" />
+    <None Include="app.manifest" />
     <None Include="Game.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Game.Designer.cs</LastGenOutput>

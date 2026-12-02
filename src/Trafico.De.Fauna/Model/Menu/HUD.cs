@@ -34,6 +34,43 @@ namespace Trafico.De.Fauna.Model.Menu
     /// </summary>
     public class HUD
     {
+        //Los iconos miden 64x64 y van arriba, separados del borde
+        private const int ICON_SIZE = 64;
+        private const int ICON_TOP = 2;
+
+        //Los contadores van a la derecha de su icono, a la mitad de su altura
+        private const int COUNTER_TOP = 20;
+        private const int COUNTER_HEIGHT = 100;
+        private const float FONT_SIZE = 24;
+
+        //Bananas, arriba a la izquierda
+        private const int BANANAS_LEFT = 2;
+        private const int BANANAS_COUNTER_GAP = 3;
+        private const int BANANAS_COUNTER_WIDTH = 200;
+
+        //Vidas, arriba al centro
+        private const int LIVES_COUNTER_GAP = 4;
+        private const int LIVES_COUNTER_WIDTH = 100;
+
+        //Animales liberados, arriba a la derecha
+        private const int ITEMS_ANIMAL_COUNTER_RIGHT = 160;
+        private const int ITEMS_ANIMAL_COUNTER_GAP = 20;
+        private const int ITEMS_ANIMAL_COUNTER_WIDTH = 150;
+
+        //Llaves, en columna a la derecha debajo de los contadores
+        private const int KEYS_RIGHT = 70;
+        private const int KEYS_TOP = 100;
+        private const int KEYS_SPACING = 40;
+
+        //Nombre del sector, abajo a la izquierda
+        private const int SECTOR_NAME_MARGIN = 50;
+        private const int SECTOR_NAME_WIDTH = 500;
+        private const int SECTOR_NAME_HEIGHT = 50;
+
+        //Velocidad con la que lo que se agarra vuela hasta su contador
+        private const float BANANA_SPEED = 1500f;
+        private const float LIFE_SPEED = 400f;
+        private const float ITEM_ANIMAL_SPEED = 1000f;
         private readonly Drawer2D drawer2D;
         private readonly Position2dInterpolator interpoladorBananaAgarrada;
         private readonly Position2dInterpolator interpoladorItemAnimalLiberado;
@@ -56,57 +93,61 @@ namespace Trafico.De.Fauna.Model.Menu
         private readonly TGCText2D textoContadorVidas;
         private readonly TGCText2D textoCurrentSectorName;
 
-        public HUD(Device device)
+        public HUD(Device device, GameScreen gameScreen)
         {
-            var width = device.Viewport.Width;
-            var height = device.Viewport.Height;
+            var width = GameScreen.Width;
+            var height = GameScreen.Height;
             SCREEN_CENTRAL_POS = new TGCVector2(width / 2, height / 2);
 
             var hudPath = GameModel.instance.gameConfig.menuPath + "HUD\\";
-            drawer2D = new Drawer2D(device);
+            drawer2D = new Drawer2D(device, gameScreen);
 
             //Cargar fuente
-            var font = GameFonts.JungleFever(24);
+            var font = GameFonts.JungleFever(FONT_SIZE, gameScreen);
 
             //Sprite para contador de bananas
             spriteContadorBananas = new GameSprite();
             spriteContadorBananas.Texture = TGCTexture.CreateTexture(device, hudPath + "hud_bananas.png");
-            spriteContadorBananas.Position = new TGCVector2(2, 2);
+            spriteContadorBananas.Position = new TGCVector2(BANANAS_LEFT, ICON_TOP);
 
             //Contador de bananas
             textoContadorBananas = new TGCText2D();
             textoContadorBananas.Color = Color.White;
             textoContadorBananas.Align = TGCText2D.TextAlign.LEFT;
-            textoContadorBananas.Position = new Point(64 + 5, 20);
-            textoContadorBananas.Size = new Size(200, 100);
+            textoContadorBananas.Position =
+                gameScreen.ToScreen(new Point(BANANAS_LEFT + ICON_SIZE + BANANAS_COUNTER_GAP, COUNTER_TOP));
+            textoContadorBananas.Size = gameScreen.ToScreen(new Size(BANANAS_COUNTER_WIDTH, COUNTER_HEIGHT));
             textoContadorBananas.Text = ": 0";
             textoContadorBananas.changeFont(font);
 
             //Sprite items animal liberados
             spriteItemAnimal = new GameSprite();
             spriteItemAnimal.Texture = TGCTexture.CreateTexture(device, hudPath + "hud_items_animal.png");
-            spriteItemAnimal.Position = new TGCVector2(width - 64 - 180, 2);
+            spriteItemAnimal.Position = new TGCVector2(
+                width - ITEMS_ANIMAL_COUNTER_RIGHT - ITEMS_ANIMAL_COUNTER_GAP - ICON_SIZE, ICON_TOP);
 
             //Contador de items animal liberados
             textoContadorItemsAnimal = new TGCText2D();
             textoContadorItemsAnimal.Color = Color.White;
             textoContadorItemsAnimal.Align = TGCText2D.TextAlign.LEFT;
-            textoContadorItemsAnimal.Position = new Point(width - 160, 20);
-            textoContadorItemsAnimal.Size = new Size(150, 100);
+            textoContadorItemsAnimal.Position =
+                gameScreen.ToScreen(new Point(width - ITEMS_ANIMAL_COUNTER_RIGHT, COUNTER_TOP));
+            textoContadorItemsAnimal.Size = gameScreen.ToScreen(new Size(ITEMS_ANIMAL_COUNTER_WIDTH, COUNTER_HEIGHT));
             textoContadorItemsAnimal.Text = ": 0";
             textoContadorItemsAnimal.changeFont(font);
 
             //Sprite para vidas
             spriteLife = new GameSprite();
             spriteLife.Texture = TGCTexture.CreateTexture(device, hudPath + "hud_life.png");
-            spriteLife.Position = new TGCVector2(width / 2 - 32, 2);
+            spriteLife.Position = new TGCVector2(width / 2 - ICON_SIZE / 2, ICON_TOP);
 
             //Contador de vidas del personaje
             textoContadorVidas = new TGCText2D();
             textoContadorVidas.Color = Color.White;
             textoContadorVidas.Align = TGCText2D.TextAlign.LEFT;
-            textoContadorVidas.Position = new Point(width / 2 + 36, 20);
-            textoContadorVidas.Size = new Size(100, 100);
+            textoContadorVidas.Position =
+                gameScreen.ToScreen(new Point(width / 2 + ICON_SIZE / 2 + LIVES_COUNTER_GAP, COUNTER_TOP));
+            textoContadorVidas.Size = gameScreen.ToScreen(new Size(LIVES_COUNTER_WIDTH, COUNTER_HEIGHT));
             textoContadorVidas.Text = ": 0";
             textoContadorVidas.changeFont(font);
 
@@ -124,10 +165,10 @@ namespace Trafico.De.Fauna.Model.Menu
             //Interpolador banana agarrada
             interpoladorBananaAgarrada = new Position2dInterpolator();
             interpoladorBananaAgarrada.End = spriteContadorBananas.Position;
-            interpoladorBananaAgarrada.Speed = 1500f;
+            interpoladorBananaAgarrada.Speed = BANANA_SPEED;
             interpoladorVariasBananasAgarradas = new Position2dInterpolator();
             interpoladorVariasBananasAgarradas.End = spriteContadorBananas.Position;
-            interpoladorVariasBananasAgarradas.Speed = 1500f;
+            interpoladorVariasBananasAgarradas.Speed = BANANA_SPEED;
 
             //Sprite para cuando se agarra una vida
             spriteLifeAgarrada = new GameSprite();
@@ -138,7 +179,7 @@ namespace Trafico.De.Fauna.Model.Menu
             //Interpolador vida agarrada
             interpoladorLifeAgarrada = new Position2dInterpolator();
             interpoladorLifeAgarrada.End = spriteLife.Position;
-            interpoladorLifeAgarrada.Speed = 400f;
+            interpoladorLifeAgarrada.Speed = LIFE_SPEED;
 
             //Sprite para cuando se libera un item animal
             spriteItemAnimalLiberado = new GameSprite();
@@ -149,29 +190,30 @@ namespace Trafico.De.Fauna.Model.Menu
             //Interpolador vida agarrada
             interpoladorItemAnimalLiberado = new Position2dInterpolator();
             interpoladorItemAnimalLiberado.End = spriteItemAnimal.Position;
-            interpoladorItemAnimalLiberado.Speed = 1000f;
+            interpoladorItemAnimalLiberado.Speed = ITEM_ANIMAL_SPEED;
 
             //Sprite de llave roja
             spriteLlaveRoja = new GameSprite();
             spriteLlaveRoja.Texture = TGCTexture.CreateTexture(device, hudPath + "hud_llave_roja.png");
-            spriteLlaveRoja.Position = new TGCVector2(width - 70, 100);
+            spriteLlaveRoja.Position = new TGCVector2(width - KEYS_RIGHT, KEYS_TOP);
 
             //Sprite de llave verde
             spriteLlaveVerde = new GameSprite();
             spriteLlaveVerde.Texture = TGCTexture.CreateTexture(device, hudPath + "hud_llave_verde.png");
-            spriteLlaveVerde.Position = new TGCVector2(width - 70, 140);
+            spriteLlaveVerde.Position = new TGCVector2(width - KEYS_RIGHT, KEYS_TOP + KEYS_SPACING);
 
             //Sprite de llave amarilla
             spriteLlaveAmarilla = new GameSprite();
             spriteLlaveAmarilla.Texture = TGCTexture.CreateTexture(device, hudPath + "hud_llave_amarilla.png");
-            spriteLlaveAmarilla.Position = new TGCVector2(width - 70, 180);
+            spriteLlaveAmarilla.Position = new TGCVector2(width - KEYS_RIGHT, KEYS_TOP + 2 * KEYS_SPACING);
 
             //Texto con el nombre del sector actual
             textoCurrentSectorName = new TGCText2D();
             textoCurrentSectorName.Color = Color.White;
             textoCurrentSectorName.Align = TGCText2D.TextAlign.LEFT;
-            textoCurrentSectorName.Position = new Point(50, height - 50);
-            textoCurrentSectorName.Size = new Size(500, 50);
+            textoCurrentSectorName.Position =
+                gameScreen.ToScreen(new Point(SECTOR_NAME_MARGIN, height - SECTOR_NAME_MARGIN));
+            textoCurrentSectorName.Size = gameScreen.ToScreen(new Size(SECTOR_NAME_WIDTH, SECTOR_NAME_HEIGHT));
             textoCurrentSectorName.Text = ": 0";
             textoCurrentSectorName.changeFont(font);
         }

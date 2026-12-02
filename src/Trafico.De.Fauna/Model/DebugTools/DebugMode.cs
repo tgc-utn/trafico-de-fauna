@@ -274,7 +274,10 @@ namespace Trafico.De.Fauna.Model.DebugTools
                     sb.AppendLine();
                 }
 
-                new ErrorWindow().showError("Memoria de texturas", new Exception(sb.ToString()));
+                using (var errorWindow = new ErrorWindow())
+                {
+                    errorWindow.showError("Memoria de texturas", new Exception(sb.ToString()));
+                }
             }
         }
 

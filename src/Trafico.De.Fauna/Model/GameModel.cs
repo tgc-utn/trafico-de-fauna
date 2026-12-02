@@ -62,13 +62,20 @@ namespace Trafico.De.Fauna.Model
         public TextDialog textDialog;
         public Transiciones transiciones;
 
+        private readonly GameScreen gameScreen;
+
         /// <summary>
         ///     Constructor del juego
         /// </summary>
         /// <param name="mediaDir">Ruta donde esta la carpeta con los assets</param>
         /// <param name="shadersDir">Ruta donde esta la carpeta con los shaders</param>
-        public GameModel(string mediaDir, string shadersDir) : base(mediaDir, shadersDir)
+        /// <param name="gameConfig">Configuracion del juego, ya leida porque la ventana la necesita antes</param>
+        /// <param name="gameScreen">Resolucion y escalado del juego</param>
+        public GameModel(string mediaDir, string shadersDir, GameConfig gameConfig, GameScreen gameScreen) :
+            base(mediaDir, shadersDir)
         {
+            this.gameConfig = gameConfig;
+            this.gameScreen = gameScreen;
             Category = Game.Default.Category;
             Name = Game.Default.Name;
             Description = Game.Default.Description;
@@ -93,9 +100,6 @@ namespace Trafico.De.Fauna.Model
 
             //Singleton trucho
             instance = this;
-
-            //Cargar gameConfig
-            gameConfig = new GameConfig(MediaDir, "config.xml", ShadersDir);
 
             //Debug Mode
             debugMode = new DebugMode();
@@ -123,20 +127,20 @@ namespace Trafico.De.Fauna.Model
 
             //Efectos 2D de PostProcesado y transiciones
             postProcessEffects = new PostProcessEffects(d3dDevice);
-            transiciones = new Transiciones(d3dDevice);
+            transiciones = new Transiciones(d3dDevice, gameScreen);
 
             //HUD
-            hud = new HUD(d3dDevice);
+            hud = new HUD(d3dDevice, gameScreen);
 
             //Menu
-            menuPrincipal = new MenuPrincipal(d3dDevice);
+            menuPrincipal = new MenuPrincipal(d3dDevice, gameScreen);
 
             //CustomEventsManager
             customEventsManager = new CustomEventsManager();
 
             //Dialogs
-            textDialog = new TextDialog(d3dDevice);
-            simpleMessageDialog = new SimpleMessageDialog(d3dDevice);
+            textDialog = new TextDialog(d3dDevice, gameScreen);
+            simpleMessageDialog = new SimpleMessageDialog(d3dDevice, gameScreen);
 
             //Arrancar con el menu
             menuPrincipal.init();
