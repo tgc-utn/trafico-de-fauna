@@ -1,4 +1,4 @@
-/*
+﻿/*
 Copyright 2012 Educ.ar S.E.
 
 This file is part of "Trafico de Fauna".
@@ -33,7 +33,7 @@ using Trafico.De.Fauna.Model.Menu.Error;
 namespace Trafico.De.Fauna.Form
 {
     /// <summary>
-    ///     Formulario principal de la aplicaci�n
+    ///     Formulario principal de la aplicación
     /// </summary>
     public partial class GameForm : System.Windows.Forms.Form
     {

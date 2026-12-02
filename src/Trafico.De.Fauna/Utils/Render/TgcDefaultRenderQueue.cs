@@ -1,4 +1,4 @@
-/*
+ï»¿/*
 Copyright 2012 Educ.ar S.E.
 
 This file is part of "Trafico de Fauna".
@@ -25,7 +25,7 @@ using TGC.Core.Mathematica;
 namespace Trafico.De.Fauna.Utils.Render
 {
     /// <summary>
-    ///     Implementación Default del Framework para la cola de renderizado.
+    ///     ImplementaciÃ³n Default del Framework para la cola de renderizado.
     /// </summary>
     public class TgcDefaultRenderQueue : TgcRenderQueue
     {
@@ -124,13 +124,13 @@ namespace Trafico.De.Fauna.Utils.Render
         }
 
         /// <summary>
-        ///     Ordenar elementos con Alpha según view-distance
+        ///     Ordenar elementos con Alpha segÃºn view-distance
         /// </summary>
         private void sortAlphaList(TGCVector3 cameraPos)
         {
             elementsViewDistance.Clear();
 
-            //Calcular la distancia cuadrada de cada elemento hacia la cámara
+            //Calcular la distancia cuadrada de cada elemento hacia la cÃ¡mara
             foreach (var element in alphaList)
             {
                 var v = cameraPos - element.Position;

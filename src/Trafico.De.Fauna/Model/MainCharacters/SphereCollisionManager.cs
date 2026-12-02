@@ -1,4 +1,4 @@
-/*
+Ôªø/*
 Copyright 2012 Educ.ar S.E.
 
 This file is part of "Trafico de Fauna".
@@ -26,12 +26,12 @@ using Trafico.De.Fauna.Model.Meshes;
 namespace Trafico.De.Fauna.Model.MainCharacters
 {
     /// <summary>
-    ///     Herramienta para realizar el movimiento de una Esfera con detecciÛn de colisiones,
+    ///     Herramienta para realizar el movimiento de una Esfera con detecci√≥n de colisiones,
     ///     efecto de Sliding y gravedad.
     ///     Basado en el paper de Kasper Fauerby
     ///     http://www.peroxide.dk/papers/collision/collision.pdf
-    ///     Su utiliza una estrategia distinta al paper en el nivel m·s bajo de colisiÛn.
-    ///     No se analizan colisiones a nivel de trÌangulo, sino que todo objeto se descompone
+    ///     Su utiliza una estrategia distinta al paper en el nivel m√°s bajo de colisi√≥n.
+    ///     No se analizan colisiones a nivel de tr√≠angulo, sino que todo objeto se descompone
     ///     a nivel de un BoundingBox con 6 caras rectangulares.
     /// </summary>
     public class SphereCollisionManager
@@ -55,7 +55,7 @@ namespace Trafico.De.Fauna.Model.MainCharacters
         public TGCVector3 GravityForce { get; set; }
 
         /// <summary>
-        ///     Habilita o deshabilita la aplicaciÛn de fuerza de gravedad
+        ///     Habilita o deshabilita la aplicaci√≥n de fuerza de gravedad
         /// </summary>
         public bool GravityEnabled { get; set; }
 
@@ -65,12 +65,12 @@ namespace Trafico.De.Fauna.Model.MainCharacters
         public float SlideFactor { get; set; }
 
         /// <summary>
-        ///     Mover BoundingSphere con detecciÛn de colisiones, sliding y gravedad.
-        ///     Se actualiza la posiciÛn del centrodel BoundingSphere.
+        ///     Mover BoundingSphere con detecci√≥n de colisiones, sliding y gravedad.
+        ///     Se actualiza la posici√≥n del centrodel BoundingSphere.
         /// </summary>
         /// <param name="characterSphere">BoundingSphere del cuerpo a mover</param>
         /// <param name="movementVector">Movimiento a realizar</param>
-        /// <param name="obstaculos">BoundingBox de obst·culos contra los cuales se puede colisionar</param>
+        /// <param name="obstaculos">BoundingBox de obst√°culos contra los cuales se puede colisionar</param>
         /// <returns>Desplazamiento relativo final efecutado al BoundingSphere</returns>
         public TGCVector3 moveCharacter(TgcBoundingSphere characterSphere, TGCVector3 movementVector,
             List<ColliderObject> obstaculos)
@@ -90,7 +90,7 @@ namespace Trafico.De.Fauna.Model.MainCharacters
         }
 
         /// <summary>
-        ///     DetecciÛn de colisiones, filtrando los obstaculos que se encuentran dentro del radio de movimiento
+        ///     Detecci√≥n de colisiones, filtrando los obstaculos que se encuentran dentro del radio de movimiento
         /// </summary>
         private void collideWithWorld(TgcBoundingSphere characterSphere, TGCVector3 movementVector,
             List<ColliderObject> obstaculos)
@@ -102,7 +102,7 @@ namespace Trafico.De.Fauna.Model.MainCharacters
 
             var lastCenterSafePosition = characterSphere.Center;
 
-            //Dejar solo los obst·culos que est·n dentro del radio de movimiento de la esfera
+            //Dejar solo los obst√°culos que est√°n dentro del radio de movimiento de la esfera
             var halfMovementVec = TGCVector3.Multiply(movementVector, 0.5f);
             var testSphere = new TgcBoundingSphere(
                 characterSphere.Center + halfMovementVec,
@@ -126,7 +126,7 @@ namespace Trafico.De.Fauna.Model.MainCharacters
             {
                 if (TgcCollisionUtils.testSphereAABB(characterSphere, obstaculo))
                 {
-                    //Hubo un error, volver a la posiciÛn original
+                    //Hubo un error, volver a la posici√≥n original
                     characterSphere.setCenter(lastCenterSafePosition);
                     return;
                 }
@@ -135,7 +135,7 @@ namespace Trafico.De.Fauna.Model.MainCharacters
 
 
         /// <summary>
-        ///     DetecciÛn de colisiones recursiva
+        ///     Detecci√≥n de colisiones recursiva
         /// </summary>
         public void doCollideWithWorld(TgcBoundingSphere characterSphere, TGCVector3 movementVector,
             List<TgcBoundingAxisAlignBox> obstaculos, int recursionDepth)
@@ -165,7 +165,7 @@ namespace Trafico.De.Fauna.Model.MainCharacters
             var nearestPolygonIntersectionPoint = TGCVector3.Empty;
             foreach (var obstaculoBB in obstaculos)
             {
-                //Obtener los polÌgonos que conforman las 6 caras del BoundingBox
+                //Obtener los pol√≠gonos que conforman las 6 caras del BoundingBox
                 var bbFaces = obstaculoBB.computeFaces();
 
                 foreach (var bbFace in bbFaces)
@@ -188,7 +188,7 @@ namespace Trafico.De.Fauna.Model.MainCharacters
                     }
 
 
-                    //Obtener punto de colisiÛn en el plano, seg˙n la normal del plano
+                    //Obtener punto de colisi√≥n en el plano, seg√∫n la normal del plano
                     float pDist;
                     TGCVector3 planeIntersectionPoint;
                     TGCVector3 sphereIntersectionPoint;
@@ -198,18 +198,18 @@ namespace Trafico.De.Fauna.Model.MainCharacters
                     if (TgcCollisionUtils.intersectRayPlane(planeNormalRay, bbFace.Plane, out pDist,
                             out planeIntersectionPoint))
                     {
-                        //Ver si el plano est· embebido en la esfera
+                        //Ver si el plano est√° embebido en la esfera
                         if (pDist <= characterSphere.Radius)
                         {
                             embebbed = true;
 
-                            //TODO: REVISAR ESTO, caso embebido a analizar con m·s detalle
+                            //TODO: REVISAR ESTO, caso embebido a analizar con m√°s detalle
                             sphereIntersectionPoint = originalSphereCenter - pNormal * characterSphere.Radius;
                         }
                         //Esta fuera de la esfera
                         else
                         {
-                            //Obtener punto de colisiÛn del contorno de la esfera seg˙n la normal del plano
+                            //Obtener punto de colisi√≥n del contorno de la esfera seg√∫n la normal del plano
                             sphereIntersectionPoint = originalSphereCenter -
                                                       TGCVector3.Multiply(pNormal, characterSphere.Radius);
 
@@ -218,12 +218,12 @@ namespace Trafico.De.Fauna.Model.MainCharacters
                             if (!TgcCollisionUtils.intersectRayPlane(sphereMovementRay, bbFace.Plane, out pDist,
                                     out planeIntersectionPoint))
                             {
-                                //no hay colisiÛn
+                                //no hay colisi√≥n
                                 continue;
                             }
                         }
 
-                        //Ver si planeIntersectionPoint pertenece al polÌgono
+                        //Ver si planeIntersectionPoint pertenece al pol√≠gono
                         TGCVector3 newMovementVector;
                         float newMoveDistSq;
                         TGCVector3 polygonIntersectionPoint;
@@ -231,8 +231,8 @@ namespace Trafico.De.Fauna.Model.MainCharacters
                         {
                             if (embebbed)
                             {
-                                //TODO: REVISAR ESTO, nunca deberÌa pasar
-                                //throw new Exception("El polÌgono est· dentro de la esfera");
+                                //TODO: REVISAR ESTO, nunca deber√≠a pasar
+                                //throw new Exception("El pol√≠gono est√° dentro de la esfera");
                             }
 
                             polygonIntersectionPoint = planeIntersectionPoint;
@@ -240,7 +240,7 @@ namespace Trafico.De.Fauna.Model.MainCharacters
                         }
                         else
                         {
-                            //Buscar el punto mas cercano planeIntersectionPoint que tiene el polÌgono real de esta cara
+                            //Buscar el punto mas cercano planeIntersectionPoint que tiene el pol√≠gono real de esta cara
                             polygonIntersectionPoint = TgcCollisionUtils.closestPointRectangle3d(planeIntersectionPoint,
                                 bbFace.Extremes[0], bbFace.Extremes[1], bbFace.Extremes[2]);
 
@@ -272,7 +272,7 @@ namespace Trafico.De.Fauna.Model.MainCharacters
                 }
             }
 
-            //Si nunca hubo colisiÛn, avanzar todo lo requerido
+            //Si nunca hubo colisi√≥n, avanzar todo lo requerido
             if (collisionFace == null)
             {
                 //Avanzar hasta muy cerca
@@ -285,7 +285,7 @@ namespace Trafico.De.Fauna.Model.MainCharacters
             //Solo movernos si ya no estamos muy cerca
             if (minCollisionDistSq >= EPSILON)
             {
-                //Mover el BoundingSphere hasta casi la nueva posiciÛn real
+                //Mover el BoundingSphere hasta casi la nueva posici√≥n real
                 var movementLength = realMovementVector.Length();
                 realMovementVector.Multiply((movementLength - EPSILON) / movementLength);
                 characterSphere.moveCenter(realMovementVector);

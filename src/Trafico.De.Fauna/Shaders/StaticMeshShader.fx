@@ -346,7 +346,7 @@ float4 ps_phong( PS_INPUT_PHONG Input ) : COLOR0
    float4 fvTotalDiffuse   = fvDiffuse * fNDotL * fvBaseColor; 
    float4 fvTotalSpecular  = fvSpecular * pow( fRDotV, fSpecularPower );
    
-   //Saturar para no pasarse del m·ximo color
+   //Saturar para no pasarse del m√°ximo color
    return( saturate( fvTotalAmbient + fvTotalDiffuse + fvTotalSpecular ) );
 }
 
