@@ -24,7 +24,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 - Changed game logic to run at a fixed rate, independent of the frame rate.
 - Migrated the documentation from the original PDF to a Docsify website and updated it.
 - Replaced `README.txt` with `README.md`.
-- Reorganized the error window.
+- Improved the error window.
 - Upgraded the installer from NSIS 2.46 to NSIS 3.13.
 - Removed the administrator rights requirement from the installer, except for the optional DirectX step.
 - Changed the default install folder to `%LOCALAPPDATA%\Programs\TraficoFauna` (previously `C:\TraficoFauna`).

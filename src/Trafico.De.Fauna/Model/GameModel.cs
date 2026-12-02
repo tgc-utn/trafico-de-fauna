@@ -333,7 +333,7 @@ namespace Trafico.De.Fauna.Model
             //TODO: hacer Dispose de todo
 
             currentLevel?.unloadLevel();
-            textDialog.dispose();
+            textDialog?.dispose();
         }
     }
 }
