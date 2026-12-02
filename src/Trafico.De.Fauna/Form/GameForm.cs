@@ -76,6 +76,11 @@ namespace Trafico.De.Fauna.Form
 
             //Iniciar graficos
             InitGraphics();
+            //Si fallo la carga ya se mostro el error y no hay Modelo, no se sigue
+            if (!ApplicationRunning)
+            {
+                return;
+            }
 
             //Titulo de la ventana principal
             Text = Modelo.Name + @" - " + Modelo.Description;
@@ -89,6 +94,13 @@ namespace Trafico.De.Fauna.Form
         /// </summary>
         private void MainForm_Shown(object sender, EventArgs e)
         {
+            //Cierre de una carga fallida en Load. En Load liberaria el form antes de que termine de mostrarse
+            if (!ApplicationRunning)
+            {
+                Close();
+                return;
+            }
+
             //Inicio el ciclo de Render
             InitRenderLoop();
         }
@@ -186,8 +198,12 @@ namespace Trafico.De.Fauna.Form
             catch (Exception e)
             {
                 //Error Window
-                new ErrorWindow().showError(e.Message, e);
+                using (var errorWindow = new ErrorWindow())
+                {
+                    errorWindow.showError(e.Message, e);
+                }
                 ShutDown();
+                Close();
             }
         }
 
@@ -233,7 +249,10 @@ namespace Trafico.De.Fauna.Form
             catch (Exception e)
             {
                 //Error Window
-                new ErrorWindow().showError(e.Message, e);
+                using (var errorWindow = new ErrorWindow())
+                {
+                    errorWindow.showError(e.Message, e);
+                }
                 ShutDown();
             }
         }

@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             this.descripcion = new System.Windows.Forms.TextBox();
-            this.exception = new System.Windows.Forms.TextBox();
+            this.exception = new System.Windows.Forms.RichTextBox();
             this.buttonCerrar = new System.Windows.Forms.Button();
             this.panelClose = new System.Windows.Forms.Panel();
             this.splitContainer = new System.Windows.Forms.SplitContainer();
@@ -61,12 +61,11 @@
             this.exception.Dock = System.Windows.Forms.DockStyle.Fill;
             this.exception.Location = new System.Drawing.Point(3, 22);
             this.exception.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.exception.Multiline = true;
             this.exception.Name = "exception";
             this.exception.ReadOnly = true;
-            this.exception.ScrollBars = System.Windows.Forms.ScrollBars.Both;
             this.exception.Size = new System.Drawing.Size(752, 201);
             this.exception.TabIndex = 3;
+            this.exception.Text = "";
             // 
             // buttonCerrar
             // 
@@ -143,6 +142,7 @@
             this.Padding = new System.Windows.Forms.Padding(10);
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Error";
+            this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.ErrorWindow_FormClosed);
             this.panelClose.ResumeLayout(false);
             this.splitContainer.Panel1.ResumeLayout(false);
             this.splitContainer.Panel2.ResumeLayout(false);
@@ -151,14 +151,13 @@
             this.groupBoxDescription.ResumeLayout(false);
             this.groupBoxDescription.PerformLayout();
             this.groupBoxException.ResumeLayout(false);
-            this.groupBoxException.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
         private System.Windows.Forms.TextBox descripcion;
-        private System.Windows.Forms.TextBox exception;
+        private System.Windows.Forms.RichTextBox exception;
         private System.Windows.Forms.Button buttonCerrar;
         private System.Windows.Forms.Panel panelClose;
         private System.Windows.Forms.SplitContainer splitContainer;
