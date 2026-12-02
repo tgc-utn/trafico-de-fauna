@@ -18,6 +18,7 @@ along with "Trafico de Fauna".  If not, see <http://www.gnu.org/licenses/>.
 */
 
 using System;
+using System.Drawing;
 using System.Threading;
 using System.Windows.Forms;
 using Microsoft.DirectX.Direct3D;
@@ -28,6 +29,7 @@ using TGC.Core.Shaders;
 using TGC.Core.Sound;
 using TGC.Core.Textures;
 using Trafico.De.Fauna.Model;
+using Trafico.De.Fauna.Model.Menu;
 using Trafico.De.Fauna.Model.Menu.Error;
 
 namespace Trafico.De.Fauna.Form
@@ -64,6 +66,16 @@ namespace Trafico.De.Fauna.Form
         /// </summary>
         private TgcD3dInput Input { get; set; }
 
+        /// <summary>
+        ///     Configuracion del juego
+        /// </summary>
+        private GameConfig GameConfig { get; set; }
+
+        /// <summary>
+        ///     Resolucion y escalado del juego
+        /// </summary>
+        private GameScreen GameScreen { get; set; }
+
         private void MainForm_Load(object sender, EventArgs e)
         {
             //FullScreen, van en este orden para que queda oculta la barra de Windows.
@@ -73,6 +85,54 @@ namespace Trafico.De.Fauna.Form
 
             //OriginalBorderStyle
             //this.FormBorderStyle = FormBorderStyle.Sizable;
+
+            //La configuracion se lee antes de crear el Device porque de ella sale el modo de la ventana
+            var currentDirectory = AppDomain.CurrentDomain.BaseDirectory;
+            try
+            {
+                GameConfig = new GameConfig(currentDirectory + Game.Default.MediaDirectory, Game.Default.ConfigFile,
+                    currentDirectory + Game.Default.ShadersDirectory);
+            }
+            catch (Exception exception)
+            {
+                using (var errorWindow = new ErrorWindow())
+                {
+                    errorWindow.showError(exception.Message, exception);
+                }
+                return;
+            }
+
+            GameScreen = new GameScreen(Handle);
+
+            //El tamaño se fija antes de InitGraphics porque el Device toma el del panel al crearse.
+            if (GameConfig.windowMode == WindowMode.FullScreen)
+            {
+                Bounds = Screen.FromControl(this).Bounds;
+            }
+            else
+            {
+                if (GameConfig.windowMode == WindowMode.Window)
+                {
+                    //Tamaño fijo: cambiarlo necesitaria un Reset del Device y recrear los recursos de video
+                    FormBorderStyle = FormBorderStyle.FixedSingle;
+                    MaximizeBox = false;
+                }
+
+                var gameSize = GameScreen.WindowSize;
+                ClientSize = gameSize;
+                //WinForms calcula la barra de titulo con la escala de la pantalla principal y el area del juego puede
+                //quedar distinta de gameSize: se corrige la ventana por la diferencia, medida con el panel
+                Size += gameSize - panel3D.Size;
+
+                //Se centra en la pantalla donde esta la ventana, la misma de la que sale la escala. No se usa
+                //CenterToScreen de WinForms porque centra en la pantalla donde esta el mouse, que con dos monitores
+                //puede ser otra
+                var area = Screen.FromControl(this).WorkingArea;
+                Location = new Point(area.X + (area.Width - Width) / 2, area.Y + (area.Height - Height) / 2);
+            }
+
+            //Con el tamaño final del panel, que es el que toma el Device
+            GameScreen.SetGameSize(panel3D.Size);
 
             //Iniciar graficos
             InitGraphics();
@@ -117,6 +177,25 @@ namespace Trafico.De.Fauna.Form
         }
 
         /// <summary>
+        ///     Procesa los mensajes que Windows le manda a la ventana
+        /// </summary>
+        protected override void WndProc(ref Message m)
+        {
+            //En modo ventana, la tecla Alt activa el menu de la barra de titulo y el juego deja de recibir
+            //las flechas y el Enter
+            const int WM_SYSCOMMAND = 0x0112;
+            const int SC_KEYMENU = 0xF100;
+            //Windows usa los 4 bits bajos de WParam internamente, el comando esta en el resto
+            const int SC_MASK = 0xFFF0;
+            if (m.Msg == WM_SYSCOMMAND && (m.WParam.ToInt32() & SC_MASK) == SC_KEYMENU)
+            {
+                return;
+            }
+
+            base.WndProc(ref m);
+        }
+
+        /// <summary>
         ///     Inicio todos los objetos necesarios para cargar el ejemplo y directx
         /// </summary>
         public void InitGraphics()
@@ -156,7 +235,7 @@ namespace Trafico.De.Fauna.Form
 
             //Juego a ejecutar
             Modelo = new GameModel(currentDirectory + Game.Default.MediaDirectory,
-                currentDirectory + Game.Default.ShadersDirectory);
+                currentDirectory + Game.Default.ShadersDirectory, GameConfig, GameScreen);
 
             //Cargar juego
             ExecuteModel();

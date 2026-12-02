@@ -82,5 +82,17 @@ namespace Trafico.De.Fauna {
                 this["MediaDirectory"] = value;
             }
         }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("config.xml")]
+        public string ConfigFile {
+            get {
+                return ((string)(this["ConfigFile"]));
+            }
+            set {
+                this["ConfigFile"] = value;
+            }
+        }
     }
 }

@@ -36,6 +36,15 @@ namespace Trafico.De.Fauna.Model.Dialogs
     public class TextDialog
     {
         private const int WORDS_PER_PAGE = 50;
+
+        //Texto, separado del borde del fondo
+        private const float FONT_SIZE = 20;
+        private const int TEXT_MARGIN = 10;
+        private static readonly Color TEXT_COLOR = Color.FromArgb(252, 250, 114);
+
+        //Separacion de la flecha y la cruz con la esquina del fondo
+        private const float ARROW_OFFSET = 12;
+
         private readonly GameSprite background;
         private readonly GameSprite closeIcon;
         private int currentPage;
@@ -46,16 +55,16 @@ namespace Trafico.De.Fauna.Model.Dialogs
         private readonly TGCText2D text2d;
 
 
-        public TextDialog(Device device)
+        public TextDialog(Device device, GameScreen gameScreen)
         {
             pages = new List<string>();
 
-            var width = device.Viewport.Width;
-            var height = device.Viewport.Height;
+            var width = GameScreen.Width;
+            var height = GameScreen.Height;
             var dialogPath = GameModel.instance.gameConfig.menuPath + "Dialogs\\";
 
             //Fondo del cuadro de texto
-            drawer2D = new Drawer2D(device);
+            drawer2D = new Drawer2D(device, gameScreen);
             background = new GameSprite();
             background.Texture = TGCTexture.CreateTexture(device, dialogPath + "background.png");
             var textureWidth = background.Texture.Width;
@@ -65,27 +74,28 @@ namespace Trafico.De.Fauna.Model.Dialogs
             //Cuadro de texto
             text2d = new TGCText2D();
             text2d.Color = Color.White;
-            var font = GameFonts.Spatha(20);
+            var font = GameFonts.Spatha(FONT_SIZE, gameScreen);
             text2d.changeFont(font);
-            text2d.Position = new Point((int)background.Position.X + 10, (int)background.Position.Y + 10);
+            text2d.Position = gameScreen.ToScreen(new Point((int)background.Position.X + TEXT_MARGIN,
+                (int)background.Position.Y + TEXT_MARGIN));
             text2d.Align = TGCText2D.TextAlign.LEFT;
-            text2d.Color = Color.FromArgb(252, 250, 114);
-            text2d.Size = new Size(textureWidth - 20, textureHeight - 20);
+            text2d.Color = TEXT_COLOR;
+            text2d.Size =
+                gameScreen.ToScreen(new Size(textureWidth - 2 * TEXT_MARGIN, textureHeight - 2 * TEXT_MARGIN));
 
             //Flecha de nextPage
-            float arrowOffset = 12;
             nextPageArrow = new GameSprite();
             nextPageArrow.Texture = TGCTexture.CreateTexture(device, dialogPath + "nextPage.png");
             nextPageArrow.Position = new TGCVector2(
-                background.Position.X + textureWidth - nextPageArrow.Texture.Width - arrowOffset,
-                background.Position.Y + textureHeight - nextPageArrow.Texture.Height - arrowOffset);
+                background.Position.X + textureWidth - nextPageArrow.Texture.Width - ARROW_OFFSET,
+                background.Position.Y + textureHeight - nextPageArrow.Texture.Height - ARROW_OFFSET);
 
             //Icono de cerrar
             closeIcon = new GameSprite();
             closeIcon.Texture = TGCTexture.CreateTexture(device, dialogPath + "close.png");
             closeIcon.Position = new TGCVector2(
-                background.Position.X + textureWidth - nextPageArrow.Texture.Width - arrowOffset,
-                background.Position.Y + textureHeight - nextPageArrow.Texture.Height - arrowOffset);
+                background.Position.X + textureWidth - nextPageArrow.Texture.Width - ARROW_OFFSET,
+                background.Position.Y + textureHeight - nextPageArrow.Texture.Height - ARROW_OFFSET);
         }
 
         /// <summary>

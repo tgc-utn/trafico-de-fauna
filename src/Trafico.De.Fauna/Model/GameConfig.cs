@@ -47,6 +47,7 @@ namespace Trafico.De.Fauna.Model
         public string menuPath;
         public string shadersPath;
         public string sonidosPath;
+        public WindowMode windowMode;
 
         public GameConfig(string mediaPath, string fileName, string shaderPath)
         {
@@ -121,8 +122,6 @@ namespace Trafico.De.Fauna.Model
                 TgcParserUtils.parseFloat(fisicaNode.GetElementsByTagName("frecuenciaSonidoCorrer")[0].InnerText);
             fisica.frecuenciaSonidoCaminar =
                 TgcParserUtils.parseFloat(fisicaNode.GetElementsByTagName("frecuenciaSonidoCaminar")[0].InnerText);
-            fisica.frecuenciaSonidoCaminar =
-                TgcParserUtils.parseFloat(fisicaNode.GetElementsByTagName("frecuenciaSonidoCaminar")[0].InnerText);
             fisica.init();
 
             debugModeEnabled = int.Parse(fisicaNode.GetElementsByTagName("boundingSphereDebug")[0].InnerText) == 1
@@ -184,6 +183,10 @@ namespace Trafico.De.Fauna.Model
             keys.action = (Key)Enum.Parse(typeof(Key), keysNode.GetElementsByTagName("action")[0].InnerText);
             keys.crouch = (Key)Enum.Parse(typeof(Key), keysNode.GetElementsByTagName("crouch")[0].InnerText);
             keys.enter = (Key)Enum.Parse(typeof(Key), keysNode.GetElementsByTagName("enter")[0].InnerText);
+
+            var ventanaNode = (XmlElement)root.GetElementsByTagName("ventana")[0];
+            windowMode = (WindowMode)Enum.Parse(typeof(WindowMode),
+                ventanaNode.GetElementsByTagName("modo")[0].InnerText);
         }
 
         /// <summary>

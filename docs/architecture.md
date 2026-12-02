@@ -22,14 +22,20 @@ Esta clase controla todo el flujo del juego y posee referencias a las clases pri
 - GameSounds: sonidos de todo el juego
 - Shaders: efectos de shader utilizados en el juego
 
-El juego fue diseñado para las netbooks del Programa Conectar Igualdad, por lo tanto posee una resolución fija de
-pantalla de 1024x600, definida en la ventana “src\Trafico.De.Fauna\Form\GameForm.cs”.
+El juego fue diseñado para las netbooks del Programa Conectar Igualdad, con una pantalla de 1024x600 y recursos
+limitados.
 
 ## Configuración
 
 El juego posee todos sus parámetros de configuración en el archivo XML ubicado en
 “src\Trafico.De.Fauna\Media\config.xml”. Al iniciar el juego todos los parámetros son cargados y almacenados en
 la clase “GameConfig.cs”. Diversas partes del juego acceden a estos parámetros para variar su comportamiento.
+
+## Ventana
+
+El juego tiene tres modos de ventana: Original (sin bordes y de 1024x600, como eran las pantallas de las
+netbooks), Window (con barra de título) y FullScreen (pantalla completa sin bordes). Se elige en “config.xml”,
+dentro del tag “ventana”.
 
 ## Niveles
 

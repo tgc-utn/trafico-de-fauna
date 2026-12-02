@@ -33,9 +33,16 @@ namespace Trafico.De.Fauna.Model.Menu
     /// </summary>
     public class MenuPrincipal
     {
-        private static readonly TGCVector2 ITEM_JUGAR_POSITION = new TGCVector2(390, 412 - 15);
-        private static readonly TGCVector2 ITEM_OPCIONES_POSITION = new TGCVector2(390, 469 - 15);
-        private static readonly TGCVector2 ITEM_SALIR_POSITION = new TGCVector2(390, 525 - 15);
+        //Las opciones van sobre el cartel de la imagen de fondo, subidas un poco respecto de cada texto
+        private const float ITEMS_LEFT = 390;
+        private const float ITEMS_SHIFT_UP = 15;
+
+        //Tiempo que se muestra la pantalla de carga
+        private const float LOADING_SECONDS = 0.5f;
+
+        private static readonly TGCVector2 ITEM_JUGAR_POSITION = new TGCVector2(ITEMS_LEFT, 412 - ITEMS_SHIFT_UP);
+        private static readonly TGCVector2 ITEM_OPCIONES_POSITION = new TGCVector2(ITEMS_LEFT, 469 - ITEMS_SHIFT_UP);
+        private static readonly TGCVector2 ITEM_SALIR_POSITION = new TGCVector2(ITEMS_LEFT, 525 - ITEMS_SHIFT_UP);
 
         private static readonly TGCVector2[] ITEMS_POSITION =
         {
@@ -54,9 +61,9 @@ namespace Trafico.De.Fauna.Model.Menu
         private bool loadingFistLevel;
         private bool showingControls;
 
-        public MenuPrincipal(Device d3dDevice)
+        public MenuPrincipal(Device d3dDevice, GameScreen gameScreen)
         {
-            drawer2D = new Drawer2D(d3dDevice);
+            drawer2D = new Drawer2D(d3dDevice, gameScreen);
             gameStarted = false;
             loadingFistLevel = false;
             showingControls = false;
@@ -70,23 +77,24 @@ namespace Trafico.De.Fauna.Model.Menu
 
             //background
             background = new GameSprite();
-            var d3dTexture = TextureLoader.FromFile(d3dDevice, menuPath + "menu_background.jpg", 1024, 600, 1,
-                Usage.None, Format.R8G8B8, Pool.Default, Filter.None, Filter.None, 0);
+            var d3dTexture = TextureLoader.FromFile(d3dDevice, menuPath + "menu_background.jpg", GameScreen.Width,
+                GameScreen.Height, 1, Usage.None, Format.R8G8B8, Pool.Default, Filter.None, Filter.None, 0);
             background.Texture = TGCTexture.CreateTexture(d3dDevice, "menu_background",
                 menuPath + "menu_background.jpg", d3dTexture);
 
             //background loading
             BackgroundLoading = new GameSprite();
-            var d3dTextureLoading = TextureLoader.FromFile(d3dDevice, menuPath + "loading_background.jpg", 1024, 600, 1,
-                Usage.None, Format.R8G8B8, Pool.Default, Filter.None, Filter.None, 0);
+            var d3dTextureLoading = TextureLoader.FromFile(d3dDevice, menuPath + "loading_background.jpg",
+                GameScreen.Width, GameScreen.Height, 1, Usage.None, Format.R8G8B8, Pool.Default, Filter.None,
+                Filter.None, 0);
             BackgroundLoading.Texture = TGCTexture.CreateTexture(d3dDevice, "loading_background",
                 menuPath + "loading_background.jpg", d3dTextureLoading);
 
             //background controls
             backgroundControls = new GameSprite();
-            var d3dTextureControls = TextureLoader.FromFile(d3dDevice, menuPath + "controls_background.jpg", 1024, 600,
-                1,
-                Usage.None, Format.R8G8B8, Pool.Default, Filter.None, Filter.None, 0);
+            var d3dTextureControls = TextureLoader.FromFile(d3dDevice, menuPath + "controls_background.jpg",
+                GameScreen.Width, GameScreen.Height, 1, Usage.None, Format.R8G8B8, Pool.Default, Filter.None,
+                Filter.None, 0);
             backgroundControls.Texture = TGCTexture.CreateTexture(d3dDevice, "controls_background",
                 menuPath + "controls_background.jpg", d3dTextureControls);
 
@@ -97,7 +105,7 @@ namespace Trafico.De.Fauna.Model.Menu
             selectedItem.Position = ITEMS_POSITION[currentOption];
 
             temporizadorLoading = new Temporizador();
-            temporizadorLoading.setValues(0.5f);
+            temporizadorLoading.setValues(LOADING_SECONDS);
         }
 
         /// <summary>

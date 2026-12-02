@@ -12,6 +12,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 - `LICENSE`.
 - `D` key to toggle debug mode, only in Debug builds.
 - GitHub Actions workflows.
+- Window modes in `config.xml`.
+- High DPI support.
 
 ### Changed
 

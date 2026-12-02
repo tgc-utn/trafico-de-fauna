@@ -1,8 +1,15 @@
 <config>
 
-	<levels>
-		<level name="Level1-SelvaMisionera" sectorInicial="Sector-Area1" conectorInicial="Conector_area1_inicial" />
-	</levels>
+	<camara>
+		<offsetY>15</offsetY>
+		<offsetZ>-98</offsetZ>
+		<displacementY>22</displacementY>
+		<offsetYForMinOffsetY>30</offsetYForMinOffsetY>
+		<minOffsetZ>-1</minOffsetZ>
+		<distanciaVisual>1200</distanciaVisual>
+		<facingBackwardOffsetZ>-105</facingBackwardOffsetZ>
+		<facingBackwardMinOffsetZ>1</facingBackwardMinOffsetZ>
+	</camara>
 
 	<fisica>
 		<velocidadCaminar>210</velocidadCaminar>
@@ -22,17 +29,6 @@
 		<frecuenciaSonidoCorrer>0.1</frecuenciaSonidoCorrer>
 		<frecuenciaSonidoCaminar>0.1</frecuenciaSonidoCaminar>
 	</fisica>
-
-	<camara>
-		<offsetY>15</offsetY>
-		<offsetZ>-98</offsetZ>
-		<displacementY>22</displacementY>
-		<offsetYForMinOffsetY>30</offsetYForMinOffsetY>
-		<minOffsetZ>-1</minOffsetZ>
-		<distanciaVisual>1200</distanciaVisual>
-		<facingBackwardOffsetZ>-105</facingBackwardOffsetZ>
-		<facingBackwardMinOffsetZ>1</facingBackwardMinOffsetZ>
-	</camara>
 
 	<guardia>
 		<duracionSegundosVigilancia>7</duracionSegundosVigilancia>
@@ -58,5 +54,14 @@
 		<crouch>LeftAlt</crouch>
 		<enter>Return</enter>
 	</keys>
+
+	<levels>
+		<level name="Level1-SelvaMisionera" sectorInicial="Sector-Area1" conectorInicial="Conector_area1_inicial" />
+	</levels>
+
+	<ventana>
+		<!-- Original (sin bordes, 1024x600), Window (con barra de titulo) o FullScreen (pantalla completa) -->
+		<modo>Original</modo>
+	</ventana>
 
 </config>
