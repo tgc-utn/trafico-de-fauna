@@ -23,20 +23,6 @@ recovered as an open source project. Learn about its history in the [introductio
 - One level, *Selva Misionera*, split into 6 sectors.
 - Designed for the netbooks of the Conectar Igualdad program (fixed 1024x600 resolution).
 
-## Controls
-
-| Action                         | Key                |
-| ------------------------------ | ------------------ |
-| Move forward / backward        | `↑` / `↓`          |
-| Turn                           | `←` / `→`          |
-| Action                         | `Space`            |
-| Crouch                         | Left `Alt`         |
-| Change sector (on a connector) | `Space`            |
-| Advance dialogs                | `Enter` or `Space` |
-| Menu / pause                   | `Esc`              |
-
-The movement, action, crouch and `Enter` keys can be changed in `Media\config.xml`, inside the game folder.
-
 ## Installation
 
 Download the `TraficoFaunaInstaller-<version>.exe` installer from
@@ -71,15 +57,6 @@ folder and is built with [Docsify](https://docsify.js.org/). To preview it local
 npm i docsify-cli -g
 docsify serve docs
 ```
-
-## Repository structure
-
-| Path                    | Contents                                |
-| ----------------------- | --------------------------------------- |
-| `src\Trafico.De.Fauna\` | Game code and assets                    |
-| `installer\`            | NSIS script and DirectX redistributable |
-| `docs\`                 | Documentation (Docsify)                 |
-| `CHANGELOG.md`          | Changelog by version                    |
 
 ## License
 

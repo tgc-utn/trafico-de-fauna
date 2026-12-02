@@ -1,4 +1,4 @@
-/*
+﻿/*
 Copyright 2012 Educ.ar S.E.
 
 This file is part of "Trafico de Fauna".
@@ -103,7 +103,7 @@ namespace Trafico.De.Fauna.Model.Particles
         }
 
         /// <summary>
-        ///     Tama�o de la particula
+        ///     Tamaño de la particula
         /// </summary>
         public float PointSize
         {

@@ -1,4 +1,4 @@
-/*
+ï»¿/*
 Copyright 2012 Educ.ar S.E.
 
 This file is part of "Trafico de Fauna".
@@ -113,12 +113,12 @@ namespace Trafico.De.Fauna.Model.Particles
         public float ParticleTimeToLive { get; set; }
 
         /// <summary>
-        ///     Minimo tamaño que puede tener una particula.
+        ///     Minimo tamaÃ±o que puede tener una particula.
         /// </summary>
         public float MinSizeParticle { get; set; }
 
         /// <summary>
-        ///     Maximo tamaño que puede tener una particula.
+        ///     Maximo tamaÃ±o que puede tener una particula.
         /// </summary>
         public float MaxSizeParticle { get; set; }
 
@@ -222,7 +222,7 @@ namespace Trafico.De.Fauna.Model.Particles
                     }
                     else
                     {
-                        //Actualizo y Dibujo la partícula
+                        //Actualizo y Dibujo la partÃ­cula
                         updateExistingParticle(elapsedTime, p);
                         renderParticle(p);
                     }
@@ -245,10 +245,10 @@ namespace Trafico.De.Fauna.Model.Particles
             if (particlesDead.Count > 0)
             {
                 var p = particlesDead.Pop();
-                //Agrego la partícula a la lista de partículas vivas.
+                //Agrego la partÃ­cula a la lista de partÃ­culas vivas.
                 particlesAlive.enqueue(p);
 
-                //Seteo valores iniciales de la partícula.
+                //Seteo valores iniciales de la partÃ­cula.
                 p.TotalTimeToLive = ParticleTimeToLive;
                 p.TimeToLive = ParticleTimeToLive;
                 p.Position = Position;
@@ -257,7 +257,7 @@ namespace Trafico.De.Fauna.Model.Particles
                 float faux;
                 var pSpeed = TGCVector3.Empty;
 
-                // Según la dispersion asigno una velocidad inicial. 
+                // SegÃºn la dispersion asigno una velocidad inicial. 
                 //(Si la dispersion es 0 la velocidad inicial sera (0,1,0)).
                 faux = random.Next(Dispersion) / 1000.0f;
                 faux *= faux * 1000 % 2 == 0 ? 1.0f : -1.0f;
@@ -272,7 +272,7 @@ namespace Trafico.De.Fauna.Model.Particles
 
                 p.Speed = pSpeed;
 
-                //Modifico el tamaño de manera aleatoria.
+                //Modifico el tamaÃ±o de manera aleatoria.
                 var size = (float)random.NextDouble() * MaxSizeParticle;
                 if (size < MinSizeParticle)
                 {

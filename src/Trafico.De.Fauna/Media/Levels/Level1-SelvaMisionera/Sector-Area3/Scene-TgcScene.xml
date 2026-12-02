@@ -13,7 +13,7 @@
 				<alphaBlendEnable>false</alphaBlendEnable>
 				<bitmap uvTiling='[1.0,1.0]' uvOffset='[0.0,0.0]'>piedraSelva_pasto.jpg</bitmap>
 			</subM>
-			<subM name='piedra Montaña' type='Standardmaterial'>
+			<subM name='piedra MontaÃ±a' type='Standardmaterial'>
 				<ambient>[150.0,150.0,150.0,255.0]</ambient>
 				<diffuse>[150.0,150.0,150.0,255.0]</diffuse>
 				<specular>[229.5,229.5,229.5,255.0]</specular>
@@ -105,7 +105,7 @@
 				<alphaBlendEnable>false</alphaBlendEnable>
 				<bitmap uvTiling='[1.0,1.0]' uvOffset='[0.0,0.0]'>piedraSelva_pasto.jpg</bitmap>
 			</subM>
-			<subM name='piedra Montaña' type='Standardmaterial'>
+			<subM name='piedra MontaÃ±a' type='Standardmaterial'>
 				<ambient>[150.0,150.0,150.0,255.0]</ambient>
 				<diffuse>[150.0,150.0,150.0,255.0]</diffuse>
 				<specular>[229.5,229.5,229.5,255.0]</specular>

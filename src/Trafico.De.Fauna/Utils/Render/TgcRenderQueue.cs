@@ -1,4 +1,4 @@
-/*
+ï»¿/*
 Copyright 2012 Educ.ar S.E.
 
 This file is part of "Trafico de Fauna".
@@ -25,7 +25,7 @@ namespace Trafico.De.Fauna.Utils.Render
     /// <summary>
     ///     Herramienta para administrar todos los elementos que se quieren renderizar
     ///     a traves de una cola de renderizado.
-    ///     Interfaz genérica para implementar la cola de renderizado.
+    ///     Interfaz genÃ©rica para implementar la cola de renderizado.
     /// </summary>
     public interface TgcRenderQueue
     {
@@ -67,12 +67,12 @@ namespace Trafico.De.Fauna.Utils.Render
         /// <summary>
         ///     Posicion absoluta del elemento en el universo.
         ///     Tiene que indicar de alguna forma donde se encuentra el elemento.
-        ///     Puede ser el centro del objeto o algún punto relevante del elemento.
+        ///     Puede ser el centro del objeto o algÃºn punto relevante del elemento.
         /// </summary>
         TGCVector3 Position { get; }
 
         /// <summary>
-        ///     Ejecutar el renderizado físico final del elemento
+        ///     Ejecutar el renderizado fÃ­sico final del elemento
         /// </summary>
         void executeRender();
     }
