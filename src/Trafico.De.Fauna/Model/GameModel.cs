@@ -43,6 +43,9 @@ namespace Trafico.De.Fauna.Model
     /// </summary>
     public class GameModel : TGCExample
     {
+        //Texturas que lee StaticMeshShader
+        private const int LEVEL_SAMPLER_STAGES = 2;
+
         public static GameModel instance;
         public BananasPool bananasPool;
         public CajasBananasPool cajasBananasPool;
@@ -97,6 +100,19 @@ namespace Trafico.De.Fauna.Model
 
             //Valor del juego original
             d3dDevice.RenderState.ReferenceAlpha = 100;
+
+            //Filtro anisotropico: las texturas vistas en angulo no se ven borrosas a distancia. Va en el Device porque
+            //StaticMeshShader, el shader del nivel, no fija filtros y usa los del Device, los mismos que configura
+            //TGC.Core: un stage por textura, la del objeto y el lightmap
+            var anisotropy = Math.Min(gameConfig.filtroAnisotropico, d3dDevice.DeviceCaps.MaxAnisotropy);
+            if (anisotropy > 1 && d3dDevice.DeviceCaps.TextureFilterCaps.SupportsMinifyAnisotropic)
+            {
+                for (var stage = 0; stage < LEVEL_SAMPLER_STAGES; stage++)
+                {
+                    d3dDevice.SetSamplerState(stage, SamplerStageStates.MinFilter, (int)TextureFilter.Anisotropic);
+                    d3dDevice.SetSamplerState(stage, SamplerStageStates.MaxAnisotropy, anisotropy);
+                }
+            }
 
             //Singleton trucho
             instance = this;

@@ -37,6 +37,7 @@ namespace Trafico.De.Fauna.Model
         public string basePath;
         public Camara camara;
         public bool debugModeEnabled;
+        public int filtroAnisotropico;
         public Fisica fisica;
         public Guardia guardia;
         public Keys keys;
@@ -187,6 +188,9 @@ namespace Trafico.De.Fauna.Model
             var ventanaNode = (XmlElement)root.GetElementsByTagName("ventana")[0];
             windowMode = (WindowMode)Enum.Parse(typeof(WindowMode),
                 ventanaNode.GetElementsByTagName("modo")[0].InnerText);
+
+            var graficosNode = (XmlElement)root.GetElementsByTagName("graficos")[0];
+            filtroAnisotropico = int.Parse(graficosNode.GetElementsByTagName("filtroAnisotropico")[0].InnerText);
         }
 
         /// <summary>

@@ -30,6 +30,11 @@
 		<frecuenciaSonidoCaminar>0.1</frecuenciaSonidoCaminar>
 	</fisica>
 
+	<graficos>
+		<!-- Filtro anisotropico (2 a 16, mas es mas nitido); 0 lo apaga. Si la placa soporta menos, usa su maximo -->
+		<filtroAnisotropico>16</filtroAnisotropico>
+	</graficos>
+
 	<guardia>
 		<duracionSegundosVigilancia>7</duracionSegundosVigilancia>
 		<velocidadCaminar>100</velocidadCaminar>
