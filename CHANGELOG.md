@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 - Window modes in `config.xml`.
 - High DPI support.
 - Anisotropic texture filtering for the level and non-animated objects.
+- Antialiasing for the edges of 3D models during gameplay.
 
 ### Changed
 

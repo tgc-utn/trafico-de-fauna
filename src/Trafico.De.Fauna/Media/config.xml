@@ -31,7 +31,9 @@
 	</fisica>
 
 	<graficos>
-		<!-- Filtro anisotropico (2 a 16, mas es mas nitido); 0 lo apaga. Si la placa soporta menos, usa su maximo -->
+		<!-- Muestras por pixel del antialiasing (2, 4 u 8); 0 lo apaga. -->
+		<antialiasing>4</antialiasing>
+		<!-- Filtro anisotropico (2 a 16, mas es mas nitido); 0 lo apaga. -->
 		<filtroAnisotropico>16</filtroAnisotropico>
 	</graficos>
 

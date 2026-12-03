@@ -206,10 +206,10 @@ namespace Trafico.De.Fauna.Form
             //Inicio Device
             D3DDevice.Instance.InitializeD3DDevice(panel3D);
 
-            //Compatibilidad con el TgcViewer original, que creaba el Device sin antialiasing (multisample).
-            //TGC.Core lo activa si la placa lo soporta, pero el juego dibuja la escena en un render target sin
-            //multisample (PostProcessEffects) usando el depth buffer del Device, y en Direct3D 9 los dos tienen que
-            //coincidir: en placas NVIDIA no se dibujaban el personaje y parte del nivel.
+            //TGC.Core crea el Device con antialiasing (multisample) si la placa lo soporta, pero el juego lo hace en
+            //PostProcessEffects. Sin antialiasing, la escena usa el depth buffer del Device con un render target sin
+            //multisample, y en Direct3D 9 los dos tienen que coincidir. Si no coinciden, las placas NVIDIA no dibujan
+            //el personaje ni parte del nivel.
             //Se hace antes de crear cualquier recurso de video, porque el Reset los invalidaria.
             var presentParameters = D3DDevice.Instance.Device.PresentationParameters;
             presentParameters.MultiSample = MultiSampleType.None;
