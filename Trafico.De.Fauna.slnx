@@ -1,0 +1,8 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="src/Trafico.De.Fauna/Trafico.De.Fauna.csproj" Id="990e714f-7ff2-4a87-86b1-e5fc8d4c2f4c">
+    <Platform Project="x86" />
+  </Project>
+</Solution>
