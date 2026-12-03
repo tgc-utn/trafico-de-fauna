@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 - GitHub Actions workflows.
 - Window modes in `config.xml`.
 - High DPI support.
+- Anisotropic texture filtering for the level and non-animated objects.
 
 ### Changed
 
