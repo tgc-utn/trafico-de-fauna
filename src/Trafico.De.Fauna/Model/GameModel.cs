@@ -142,7 +142,7 @@ namespace Trafico.De.Fauna.Model
             cajasBananasPool.loadModels();
 
             //Efectos 2D de PostProcesado y transiciones
-            postProcessEffects = new PostProcessEffects(d3dDevice);
+            postProcessEffects = new PostProcessEffects(d3dDevice, gameConfig.antialiasing);
             transiciones = new Transiciones(d3dDevice, gameScreen);
 
             //HUD

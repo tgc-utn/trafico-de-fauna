@@ -34,6 +34,7 @@ namespace Trafico.De.Fauna.Model
     public class GameConfig
     {
         //atributos simples
+        public int antialiasing;
         public string basePath;
         public Camara camara;
         public bool debugModeEnabled;
@@ -190,6 +191,7 @@ namespace Trafico.De.Fauna.Model
                 ventanaNode.GetElementsByTagName("modo")[0].InnerText);
 
             var graficosNode = (XmlElement)root.GetElementsByTagName("graficos")[0];
+            antialiasing = int.Parse(graficosNode.GetElementsByTagName("antialiasing")[0].InnerText);
             filtroAnisotropico = int.Parse(graficosNode.GetElementsByTagName("filtroAnisotropico")[0].InnerText);
         }
 
