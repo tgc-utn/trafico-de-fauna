@@ -20,6 +20,7 @@ El juego fue diseñado para las netbooks de la primera generación (G1) del Prog
 - Memoria RAM de 1 GB
 - Video integrado Intel GMA 3150
 - Pantalla de 10,1" y resolución de 1024x600
+- Disco rígido de 160 GB a 5400 rpm
 - Sistema operativo Windows XP
 
 Como el hardware era limitado, se buscó reducir, simplificar y optimizar varios aspectos del juego.
