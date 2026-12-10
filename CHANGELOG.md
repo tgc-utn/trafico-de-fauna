@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## [1.1.0.0] - 2026-12-12
+
 ### Added
 
 - `CHANGELOG.md`.
@@ -39,12 +41,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 ### Fixed
 
 - The character now moves correctly on modern PCs, since game logic no longer depends on the frame rate.
-- Guards' field of view: they saw about 48 degrees to each side instead of the configured 45.
 
 ## [1.0.0.0] - 2012-04-18
 
 Original version developed by Educ.ar S.E. Its source code was recovered and published in this repository on
 2023-05-20.
 
-[Unreleased]: https://github.com/tgc-utn/trafico-de-fauna/compare/1.0.0.0...HEAD
+[Unreleased]: https://github.com/tgc-utn/trafico-de-fauna/compare/1.1.0.0...HEAD
+[1.1.0.0]: https://github.com/tgc-utn/trafico-de-fauna/compare/1.0.0.0...1.1.0.0
 [1.0.0.0]: https://github.com/tgc-utn/trafico-de-fauna/releases/tag/1.0.0.0

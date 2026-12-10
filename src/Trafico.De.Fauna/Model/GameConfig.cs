@@ -285,7 +285,7 @@ namespace Trafico.De.Fauna.Model
             public void init()
             {
                 radioPerpendicularVision = FastMath.Sin(anguloVision) * distanciaVisual;
-                anguloVisionDotValue = FastMath.Cos(anguloVision);
+                anguloVisionDotValue = FastMath.Acos(anguloVision);
             }
         }
 

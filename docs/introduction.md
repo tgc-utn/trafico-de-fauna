@@ -16,7 +16,7 @@ de escuelas públicas de todo el país.
 
 El juego posee los siguientes componentes:
 
-- [Assets](https://github.com/tgc-utn/trafico-de-fauna/tree/develop/src/Trafico.De.Fauna/Media)
+- [Assets](https://github.com/tgc-utn/trafico-de-fauna/tree/main/src/Trafico.De.Fauna/Media)
 - [Código fuente](https://github.com/tgc-utn/trafico-de-fauna)
 - [Framework de renderizado 3D](https://www.nuget.org/packages/TGC.Core/)
 

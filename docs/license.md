@@ -22,4 +22,4 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 ```
 
 El texto completo de la licencia está en el archivo
-[LICENSE](https://github.com/tgc-utn/trafico-de-fauna/blob/develop/LICENSE) del repositorio.
+[LICENSE](https://github.com/tgc-utn/trafico-de-fauna/blob/main/LICENSE) del repositorio.
