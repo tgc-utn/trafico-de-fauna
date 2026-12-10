@@ -21,7 +21,8 @@ recovered as an open source project. Learn about its history in the [introductio
 - Bananas and breakable crates, colored keys and animal cells to unlock.
 - Jump platforms between areas of the scene.
 - One level, *Selva Misionera*, split into 6 sectors.
-- Designed for the netbooks of the Conectar Igualdad program (fixed 1024x600 resolution).
+- Designed for the first-generation (G1) netbooks of the
+  [Conectar Igualdad](https://en.wikipedia.org/wiki/Conectar_Igualdad) program.
 
 ## Installation
 
