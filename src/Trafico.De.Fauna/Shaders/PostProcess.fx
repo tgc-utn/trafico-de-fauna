@@ -135,6 +135,9 @@ texture textura_alarma;
 sampler sampler_alarma = sampler_state
 {
     Texture = (textura_alarma);
+    MipFilter = LINEAR;
+    MinFilter = LINEAR;
+    MagFilter = LINEAR;
 };
 
 //Pixel Shader de Alarma

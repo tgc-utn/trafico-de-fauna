@@ -38,6 +38,10 @@ namespace Trafico.De.Fauna.Model
         //public readonly string DEFAULT = "PhongTechnique";
         public readonly string RESALTADO = "ResaltadoTechnique";
 
+        //Parametros del filtro de las texturas en StaticMeshShader
+        private const string MIN_FILTER = "minFilter";
+        private const string MAX_ANISOTROPY = "maxAnisotropy";
+
 
         /// <summary>
         ///     Shader principal
@@ -50,11 +54,13 @@ namespace Trafico.De.Fauna.Model
         public ParticlesShaders particles;
 
 
-        public Shaders(Device device)
+        /// <param name="device">Device del juego</param>
+        /// <param name="gameConfig">Configuracion del juego, de la que toma lo que usan los shaders</param>
+        public Shaders(Device device, GameConfig gameConfig)
         {
             //Cargar Shader de StaticMesh
             string compilationErrors;
-            effect = Effect.FromFile(device, GameModel.instance.gameConfig.shadersPath + "StaticMeshShader.fx",
+            effect = Effect.FromFile(device, gameConfig.shadersPath + "StaticMeshShader.fx",
                 null, null, ShaderFlags.None, null, out compilationErrors);
             if (effect == null)
             {
@@ -63,6 +69,15 @@ namespace Trafico.De.Fauna.Model
 
             //Configurar Technique
             effect.Technique = DEFAULT;
+
+            //Filtro anisotropico: las texturas vistas en angulo no se ven borrosas a distancia. Si no se configura o la
+            //placa no lo soporta, el shader queda con el filtro lineal
+            var anisotropy = Math.Min(gameConfig.filtroAnisotropico, device.DeviceCaps.MaxAnisotropy);
+            if (anisotropy > 1 && device.DeviceCaps.TextureFilterCaps.SupportsMinifyAnisotropic)
+            {
+                effect.SetValue(MIN_FILTER, (int)TextureFilter.Anisotropic);
+                effect.SetValue(MAX_ANISOTROPY, anisotropy);
+            }
 
 
             //Cargar efectos para particulas

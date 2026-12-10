@@ -68,11 +68,20 @@ VS_OUTPUT_DEFAULT vs_default( VS_INPUT_DEFAULT Input )
 
 
 
+//Filtro de las texturas al alejarse. Shaders lo carga con el filtroAnisotropico de config.xml: anisotropico si la
+//placa lo soporta y si no lineal, que es el valor por defecto (2 es LINEAR y 3 es ANISOTROPIC en Direct3D 9)
+int minFilter = 2;
+int maxAnisotropy = 1;
+
 //Textura utilizada por el Pixel Shader
 texture diffuseMap_Tex;
 sampler2D diffuseMap = sampler_state
 {
    Texture = (diffuseMap_Tex);
+   MINFILTER = (minFilter);
+   MAGFILTER = LINEAR;
+   MIPFILTER = LINEAR;
+   MAXANISOTROPY = (maxAnisotropy);
 };
 
 
@@ -208,6 +217,10 @@ texture lightMap_Tex;
 sampler2D lightMap = sampler_state
 {
    Texture = (lightMap_Tex);
+   MINFILTER = (minFilter);
+   MAGFILTER = LINEAR;
+   MIPFILTER = LINEAR;
+   MAXANISOTROPY = (maxAnisotropy);
 };
 
 //Input del Pixel Shader
