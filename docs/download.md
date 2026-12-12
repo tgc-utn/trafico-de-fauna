@@ -3,7 +3,7 @@
 ## Versión actual
 
 La última versión del juego. Requiere Windows y
-[.NET Framework 4.8.1](https://dotnet.microsoft.com/download/dotnet-framework/net481).
+[.NET Framework 4.8](https://dotnet.microsoft.com/download/dotnet-framework/net48).
 
 <a class="button primary" href="https://github.com/tgc-utn/trafico-de-fauna/releases/latest">Descargar</a>
 

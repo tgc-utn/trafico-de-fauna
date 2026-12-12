@@ -6,7 +6,7 @@ Binaries are not versioned in the repository, so the following must be prepared 
 ## Requirements
 
 - [NSIS](https://sourceforge.net/projects/nsis/) 3.13 or later.
-- Visual Studio (or MSBuild) with the .NET Framework 4.8.1 Developer Pack.
+- Visual Studio (or MSBuild) with the .NET Framework 4.8 Developer Pack.
 - Managed DirectX installed on the build PC: the `Microsoft.DirectX*.dll` files are copied from there to the
   output folder. It is installed with the same DirectX redistributable as in step 2.
 
@@ -51,7 +51,7 @@ The result is `installer\TraficoFaunaInstaller-<version>.exe`. The version is ta
 - Installs per user in `%LOCALAPPDATA%\Programs\TraficoFauna`, without administrator rights.
 - Offers to install the DirectX 9 D3DX library only if `d3dx9_30.dll` is missing; that step does ask for
   administrator rights.
-- If .NET Framework 4.8.1 is missing, it warns and offers to open the download page; it is not bundled.
+- If .NET Framework 4.8 is missing, it warns and offers to open the download page; it is not bundled.
 - Registers the uninstaller in "Add or remove programs"; uninstalling removes only what it installed.
 
 ## To do
@@ -82,9 +82,9 @@ To investigate:
 
 - [DirectX End-User Runtimes (June 2010)](https://www.microsoft.com/en-us/download/details.aspx?id=8109):
   redistributable the six files in `installer\DirectX\` come from.
-- [.NET Framework 4.8.1, web installer](https://go.microsoft.com/fwlink/?LinkId=2203304) (`NDP481-Web.exe`, 1.5 MB).
-- [.NET Framework 4.8.1, offline installer](https://go.microsoft.com/fwlink/?linkid=2203305)
-  (`NDP481-x86-x64-AllOS-ENU.exe`, 78 MB).
+- [.NET Framework 4.8, web installer](https://go.microsoft.com/fwlink/?LinkId=2085155) (`ndp48-web.exe`, 1.4 MB).
+- [.NET Framework 4.8, offline installer](https://go.microsoft.com/fwlink/?linkid=2088631)
+  (`NDP48-x86-x64-AllOS-ENU.exe`, 121 MB).
 
 ### Background on DirectX 9 and Managed DirectX
 

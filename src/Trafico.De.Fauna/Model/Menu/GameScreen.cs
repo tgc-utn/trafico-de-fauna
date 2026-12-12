@@ -44,29 +44,18 @@ namespace Trafico.De.Fauna.Model.Menu
         private float offsetY;
 
         /// <summary>
-        ///     Lee las escalas de Windows de la pantalla de la ventana y de la principal
+        ///     Lee la escala de Windows de la pantalla de la ventana
         /// </summary>
         /// <param name="windowHandle">Ventana del juego</param>
         public GameScreen(IntPtr windowHandle)
         {
-            WindowsScale = GetDpiForWindow(windowHandle) / WindowsDefaultDpi;
-
-            //Graphics de la pantalla principal, solo para leer su DPI
-            using (var screen = Graphics.FromHwnd(IntPtr.Zero))
-            {
-                PrimaryWindowsScale = screen.DpiY / WindowsDefaultDpi;
-            }
+            WindowsScale = WindowDpi(windowHandle) / WindowsDefaultDpi;
         }
 
         /// <summary>
         ///     Escala de Windows de la pantalla de la ventana: 1 al 100 %, 1,25 al 125 %
         /// </summary>
         public float WindowsScale { get; }
-
-        /// <summary>
-        ///     Escala de Windows de la pantalla principal, con la que Direct3D agranda las fuentes
-        /// </summary>
-        public float PrimaryWindowsScale { get; }
 
         /// <summary>
         ///     Tamaño de la ventana en los modos con ventana: 1024x600 agrandado segun la escala de Windows, para que
@@ -110,6 +99,26 @@ namespace Trafico.De.Fauna.Model.Menu
         public Size ToScreen(Size size)
         {
             return new Size((int)(size.Width * Scale), (int)(size.Height * Scale));
+        }
+
+        /// <summary>
+        ///     DPI de la pantalla donde esta la ventana
+        /// </summary>
+        private static float WindowDpi(IntPtr windowHandle)
+        {
+            try
+            {
+                return GetDpiForWindow(windowHandle);
+            }
+            catch (EntryPointNotFoundException)
+            {
+                //GetDpiForWindow existe desde Windows 10 1607. Antes, como en Windows 7, hay un solo DPI para todas
+                //las pantallas.
+                using (var graphics = Graphics.FromHwnd(windowHandle))
+                {
+                    return graphics.DpiY;
+                }
+            }
         }
 
         /// <summary>
