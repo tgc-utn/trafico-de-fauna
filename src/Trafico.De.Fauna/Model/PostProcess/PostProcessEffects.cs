@@ -47,16 +47,20 @@ namespace Trafico.De.Fauna.Model.PostProcess
         private readonly Temporizador temporizadorPlayerDead;
 
         //Direct3D 9 no tiene texturas con multisample, asi que con antialiasing la escena se dibuja en una superficie
-        //con multisample y despues se copia a render_target2D. Lleva su propio depth buffer porque el del Device no
-        //tiene multisample y los dos tienen que coincidir. Quedan en null si el antialiasing esta apagado o la placa
-        //no lo soporta.
+        //con multisample y despues se copia a render_target2D. Queda en null si el antialiasing esta apagado o la placa
+        //no lo soporta, y entonces la escena se dibuja directo en render_target2D.
         private readonly Surface multiSampleTarget;
-        private readonly Surface multiSampleDepthStencil;
+        private readonly Surface sceneTarget;
+
+        //En Direct3D 9 el depth buffer tiene que coincidir con el render target en dimensiones y multisample. La escena
+        //lleva el suyo para no depender del Device: con el del Device, si el multisample no coincide, las placas NVIDIA
+        //no dibujan el personaje ni parte del nivel.
+        private readonly Surface sceneDepthStencil;
         private Surface oldDepthStencil;
 
         /// <param name="d3dDevice">Device del juego</param>
-        /// <param name="antialiasing">Muestras por pixel del antialiasing, 0 para apagarlo</param>
-        public PostProcessEffects(Device d3dDevice, int antialiasing)
+        /// <param name="gameConfig">Configuracion del juego, de la que toma lo que usan los efectos</param>
+        public PostProcessEffects(Device d3dDevice, GameConfig gameConfig)
         {
             //Se crean 2 triangulos con las dimensiones de la pantalla con sus posiciones ya transformadas
             // x = -1 es el extremo izquiedo de la pantalla, x=1 es el extremo derecho
@@ -83,20 +87,22 @@ namespace Trafico.De.Fauna.Model.PostProcess
             //Se pide una sola vez porque cada GetSurfaceLevel devuelve una referencia nueva que hay que liberar
             renderTargetSurface = render_target2D.GetSurfaceLevel(0);
 
-            var multiSampleType = SupportedMultiSampleType(antialiasing);
+            var multiSampleType = SupportedMultiSampleType(gameConfig.antialiasing);
             if (multiSampleType != MultiSampleType.None)
             {
                 multiSampleTarget = d3dDevice.CreateRenderTarget(width, height, RENDER_TARGET_FORMAT, multiSampleType,
                     0, false);
-                //Se borra en cada cuadro, asi que no hace falta conservar su contenido (discard)
-                multiSampleDepthStencil = d3dDevice.CreateDepthStencilSurface(width, height, DEPTH_STENCIL_FORMAT,
-                    multiSampleType, 0, true);
             }
+
+            sceneTarget = multiSampleTarget ?? renderTargetSurface;
+            //Se borra en cada cuadro, asi que no hace falta conservar su contenido (discard)
+            sceneDepthStencil = d3dDevice.CreateDepthStencilSurface(width, height, DEPTH_STENCIL_FORMAT,
+                multiSampleType, 0, true);
 
 
             //Cargar Shader de StaticMesh
             string compilationErrors;
-            effect = Effect.FromFile(d3dDevice, GameModel.instance.gameConfig.shadersPath + "PostProcess.fx",
+            effect = Effect.FromFile(d3dDevice, gameConfig.shadersPath + "PostProcess.fx",
                 null, null, ShaderFlags.None, null, out compilationErrors);
             if (effect == null)
             {
@@ -113,7 +119,7 @@ namespace Trafico.De.Fauna.Model.PostProcess
 
             //Modo alarma
             alarmTexture = TGCTexture.CreateTexture(d3dDevice,
-                GameModel.instance.gameConfig.basePath + "Shaders\\efecto_alarma.png");
+                gameConfig.basePath + "Shaders\\efecto_alarma.png");
             intVaivenAlarm = new InterpoladorVaiven(0, 1, 5f);
             alarmMode = false;
         }
@@ -164,16 +170,9 @@ namespace Trafico.De.Fauna.Model.PostProcess
             var device = D3DDevice.Instance.Device;
 
             pOldRT = device.GetRenderTarget(0);
-            if (multiSampleTarget != null)
-            {
-                oldDepthStencil = device.DepthStencilSurface;
-                device.SetRenderTarget(0, multiSampleTarget);
-                device.DepthStencilSurface = multiSampleDepthStencil;
-            }
-            else
-            {
-                device.SetRenderTarget(0, renderTargetSurface);
-            }
+            oldDepthStencil = device.DepthStencilSurface;
+            device.SetRenderTarget(0, sceneTarget);
+            device.DepthStencilSurface = sceneDepthStencil;
 
             device.Clear(ClearFlags.Target | ClearFlags.ZBuffer, Color.Black, 1.0f, 0);
 
@@ -192,15 +191,15 @@ namespace Trafico.De.Fauna.Model.PostProcess
                 var screen = new Rectangle(0, 0, renderTargetSurface.Description.Width,
                     renderTargetSurface.Description.Height);
                 device.StretchRectangle(multiSampleTarget, screen, renderTargetSurface, screen, TextureFilter.None);
-                device.DepthStencilSurface = oldDepthStencil;
-                oldDepthStencil.Dispose();
             }
 
             //TextureLoader.Save("render_target.bmp", ImageFileFormat.Bmp, render_target2D);
 
             device.SetRenderTarget(0, pOldRT);
-            //Se libera al volver porque GetRenderTarget y DepthStencilSurface devuelven una referencia nueva por cuadro
+            device.DepthStencilSurface = oldDepthStencil;
+            //Se liberan al volver porque GetRenderTarget y DepthStencilSurface devuelven una referencia nueva por cuadro
             pOldRT.Dispose();
+            oldDepthStencil.Dispose();
             device.BeginScene();
 
             device.VertexFormat = CustomVertex.PositionTextured.Format;

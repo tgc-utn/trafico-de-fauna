@@ -17,8 +17,8 @@ You should have received a copy of the GNU General Public License
 along with "Trafico de Fauna".  If not, see <http://www.gnu.org/licenses/>.
 */
 
-using System.Drawing;
 using System.Drawing.Text;
+using TGC.Core.Text;
 
 namespace Trafico.De.Fauna.Model.Menu
 {
@@ -34,31 +34,35 @@ namespace Trafico.De.Fauna.Model.Menu
         private const string JungleFeverFile = "JUNGLEFE.TTF";
         private const string SpathaFile = "spathasans.ttf";
 
+        //El original pedia los tamaños en pixeles, pero Managed DirectX los tomaba como puntos y a 96 DPI un punto
+        //son 4/3 de pixel. Se mantiene para que el texto se vea del mismo tamaño que en 2012.
+        private const float PointsToPixels = 96f / 72f;
+
         private static PrivateFontCollection jungleFeverCollection;
         private static PrivateFontCollection spathaCollection;
 
         /// <summary>
-        ///     Fuente JungleFever, usada en el HUD y en los mensajes simples
+        ///     Pone la fuente JungleFever, usada en el HUD y en los mensajes simples
         /// </summary>
-        public static Font JungleFever(float size, GameScreen gameScreen)
+        public static void ApplyJungleFever(TGCText2D text, float size, GameScreen gameScreen)
         {
             if (jungleFeverCollection == null)
             {
                 jungleFeverCollection = Load(JungleFeverFile);
             }
-            return Create(jungleFeverCollection, size, gameScreen);
+            Apply(text, jungleFeverCollection, size, gameScreen);
         }
 
         /// <summary>
-        ///     Fuente Spatha, usada en los dialogos de texto
+        ///     Pone la fuente Spatha, usada en los dialogos de texto
         /// </summary>
-        public static Font Spatha(float size, GameScreen gameScreen)
+        public static void ApplySpatha(TGCText2D text, float size, GameScreen gameScreen)
         {
             if (spathaCollection == null)
             {
                 spathaCollection = Load(SpathaFile);
             }
-            return Create(spathaCollection, size, gameScreen);
+            Apply(text, spathaCollection, size, gameScreen);
         }
 
         private static PrivateFontCollection Load(string fileName)
@@ -68,11 +72,11 @@ namespace Trafico.De.Fauna.Model.Menu
             return collection;
         }
 
-        private static Font Create(PrivateFontCollection collection, float size, GameScreen gameScreen)
+        private static void Apply(TGCText2D text, PrivateFontCollection collection, float size, GameScreen gameScreen)
         {
-            //Direct3D agranda la fuente segun la escala de la pantalla principal: se compensa dividiendo por esa escala
-            return new Font(collection.Families[0], size * gameScreen.Scale / gameScreen.PrimaryWindowsScale,
-                FontStyle.Regular, GraphicsUnit.Pixel);
+            //Sin redondear, como hacia Managed DirectX al pasar los puntos a pixeles
+            var pixelHeight = (int)(size * PointsToPixels * gameScreen.Scale);
+            text.changeFont(collection.Families[0].Name, pixelHeight);
         }
     }
 }

@@ -22,11 +22,11 @@ SetCompressor /SOLID lzma
 !define DIRECTX_DIR "DirectX"
 !define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP_ID}"
 
-; Minimum registry "Release" value at which .NET Framework 4.8.1 is installed
-!ifndef NETFX_481_RELEASE
-  !define NETFX_481_RELEASE 533320
+; Minimum registry "Release" value at which .NET Framework 4.8 is installed
+!ifndef NETFX_48_RELEASE
+  !define NETFX_48_RELEASE 528040
 !endif
-!define NETFX_481_URL "https://dotnet.microsoft.com/download/dotnet-framework/net481"
+!define NETFX_48_URL "https://dotnet.microsoft.com/download/dotnet-framework/net48"
 
 ; The installer version is taken from the compiled executable
 !getdllversion "${BUILD_DIR}\${APP_EXE}" APP_VERSION_
@@ -183,11 +183,11 @@ Function .onInit
     SectionSetFlags ${SecDirectX} $0
   ${EndIf}
 
-  ;.NET Framework 4.8.1: not bundled; a warning is shown if it is missing.
+  ;.NET Framework 4.8: not bundled; a warning is shown if it is missing.
   ReadRegDWORD $0 HKLM "SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full" "Release"
-  ${If} $0 < ${NETFX_481_RELEASE}
-    MessageBox MB_YESNO|MB_ICONEXCLAMATION "${APP_NAME} necesita .NET Framework 4.8.1, que no esta instalado en esta PC.$\r$\n$\r$\nSe puede instalar el juego igual, pero no va a iniciar hasta que instales .NET Framework 4.8.1.$\r$\n$\r$\n¿Abrir la pagina de descarga de Microsoft?" /SD IDNO IDNO skipNetFx
-      ExecShell "open" "${NETFX_481_URL}"
+  ${If} $0 < ${NETFX_48_RELEASE}
+    MessageBox MB_YESNO|MB_ICONEXCLAMATION "${APP_NAME} necesita .NET Framework 4.8, que no esta instalado en esta PC.$\r$\n$\r$\nSe puede instalar el juego igual, pero no va a iniciar hasta que instales .NET Framework 4.8.$\r$\n$\r$\n¿Abrir la pagina de descarga de Microsoft?" /SD IDNO IDNO skipNetFx
+      ExecShell "open" "${NETFX_48_URL}"
     skipNetFx:
   ${EndIf}
 

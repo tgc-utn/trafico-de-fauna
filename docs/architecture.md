@@ -9,6 +9,22 @@ por Computadora (TGC) de la Universidad Tecnológica Nacional de Buenos Aires. M
 El framework está orientado a la creación de Trabajos Prácticos en 3D por parte de los alumnos, por lo que no cubre
 todo lo que necesita un juego completo. Lo que faltaba se desarrolló como parte del código fuente del juego.
 
+## Hardware
+
+El juego fue diseñado para las netbooks de la primera generación (G1) del Programa
+[Conectar Igualdad](https://es.wikipedia.org/wiki/Conectar_Igualdad), como la Exo X352:
+
+<p align="center"><img src="img/netbook-g1.jpg" width="450" alt="Netbook Exo X352 abierta"></p>
+
+- Procesador Intel Atom N450 de 1,66 GHz
+- Memoria RAM de 1 GB
+- Video integrado Intel GMA 3150
+- Pantalla de 10,1" y resolución de 1024x600
+- Disco rígido de 160 GB a 5400 rpm
+- Sistema operativo Windows XP
+
+Como el hardware era limitado, se buscó reducir, simplificar y optimizar varios aspectos del juego.
+
 ## Principal
 
 El punto de entrada de todo el juego es la clase “GameModel.cs”, ubicada dentro de la carpeta “src\Trafico.De.Fauna\Model”.
@@ -21,9 +37,6 @@ Esta clase controla todo el flujo del juego y posee referencias a las clases pri
 - HUD: maneja todos los menús y efectos 2D del juego
 - GameSounds: sonidos de todo el juego
 - Shaders: efectos de shader utilizados en el juego
-
-El juego fue diseñado para las netbooks del Programa Conectar Igualdad, con una pantalla de 1024x600 y recursos
-limitados.
 
 ## Configuración
 

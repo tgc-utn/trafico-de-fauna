@@ -42,7 +42,7 @@ jobs:
           foreach ($file in $files) { Copy-Item "$dir\$file" installer\DirectX\ }
 
       - name: Build
-        run: msbuild Trafico.De.Fauna.slnx -restore -p:RestorePackagesConfig=true -p:Configuration=Release -p:Platform=x86
+        run: msbuild Trafico.De.Fauna.slnx -restore -p:Configuration=Release -p:Platform=x86
 
       - name: Install NSIS
         if: github.event_name != 'pull_request'
@@ -52,6 +52,11 @@ jobs:
         if: github.event_name != 'pull_request'
         working-directory: installer
         run: '& "${env:ProgramFiles(x86)}\NSIS\makensis.exe" /INPUTCHARSET UTF8 TraficoFaunaInstaller.nsi'
+
+      - name: Add the commit to the installer name
+        if: github.event_name == 'push'
+        working-directory: installer
+        run: Get-ChildItem TraficoFaunaInstaller-*.exe | Rename-Item -NewName { "$($_.BaseName)-$($env:GITHUB_SHA.Substring(0, 7)).exe" }
 
       - name: Upload installer
         if: github.event_name != 'pull_request'

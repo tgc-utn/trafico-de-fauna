@@ -4,11 +4,12 @@
 You control a [capuchin monkey](https://en.wikipedia.org/wiki/Black_capuchin) who must avoid the guards, collect
 bananas and get the keys to free the animals trapped by wildlife traffickers.
 
-Developed by **Educ.ar S.E.** in 2012 to get children aged 8 to 12 talking about illegal wildlife trafficking, and
-recovered as an open source project. Learn about its history in the [introduction](docs/introduction.md).
+Developed by **[Educ.ar S.E.](https://www.educ.ar/)** in 2012 to get children aged 8 to 12 talking about illegal
+wildlife trafficking, and recovered as an open source project. Learn about its history in the
+[introduction](docs/introduction.md).
 
 ![Platform](https://img.shields.io/badge/platform-Windows%20x86-blue)
-![.NET](https://img.shields.io/badge/.NET%20Framework-4.8.1-512bd4)
+![.NET](https://img.shields.io/badge/.NET%20Framework-4.8-512bd4)
 [![License](https://img.shields.io/badge/license-GPL%20v3-green)](LICENSE)
 [![Made with TGC.Core](docs/img/made-with-tgc-core.svg)](https://github.com/tgc-utn/tgc-viewer)
 
@@ -20,15 +21,16 @@ recovered as an open source project. Learn about its history in the [introductio
 - Guards with patrols, field of view and chase.
 - Bananas and breakable crates, colored keys and animal cells to unlock.
 - Jump platforms between areas of the scene.
-- One level, *Selva Misionera*, split into 6 sectors.
-- Designed for the netbooks of the Conectar Igualdad program (fixed 1024x600 resolution).
+- One level, *[Selva Misionera](https://es.wikipedia.org/wiki/Selva_misionera)*, split into 6 sectors.
+- Designed for the first-generation (G1) netbooks of the
+  [Conectar Igualdad](https://es.wikipedia.org/wiki/Conectar_Igualdad) program.
 
 ## Installation
 
 Download the `TraficoFaunaInstaller-<version>.exe` installer from
 [Releases](https://github.com/tgc-utn/trafico-de-fauna/releases), run it and follow the steps. It does not require
 administrator rights, except to install DirectX if needed. It requires
-[.NET Framework 4.8.1](https://dotnet.microsoft.com/download/dotnet-framework/net481).
+[.NET Framework 4.8](https://dotnet.microsoft.com/download/dotnet-framework/net48).
 
 ## Building from source
 
@@ -36,7 +38,7 @@ The game is written in C#.
 
 Requirements:
 
-- Windows with Visual Studio (or MSBuild) and the .NET Framework 4.8.1 Developer Pack.
+- Windows with Visual Studio (or MSBuild) and the .NET Framework 4.8 Developer Pack.
 - Managed DirectX 1.1 and the DirectX 9 runtime (June 2010).
 
 Steps:

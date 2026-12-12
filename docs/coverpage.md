@@ -1,6 +1,6 @@
 ![Arte conceptual del mono capuchino, por Otti (2012)](img/art/capuchin-monkey.jpg)
 
-# Tráfico de Fauna <small>beta</small>
+# Tráfico de fauna <small>beta</small>
 
 > Juego 3D de sigilo y rescate ambientado en la Selva Misionera.
 

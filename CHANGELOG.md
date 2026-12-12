@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## [1.1.0.0] - 2026-12-12
+
 ### Added
 
 - `CHANGELOG.md`.
@@ -19,11 +21,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ### Changed
 
-- Upgraded from .NET Framework 2.0 to 4.8.1.
-- Migrated from the monolithic `TgcViewer` to the `TGC.Core` 2.5.1 NuGet package.
+- Upgraded from .NET Framework 2.0 to 4.8.
+- Migrated from the monolithic `TgcViewer` to the `TGC.Core` 2.6.1 NuGet package.
 - Turned the game into an application instead of a DLL loaded by the viewer.
 - Moved game code and assets to `src\Trafico.De.Fauna\` (previously `Examples\TraficoFauna\`).
 - Migrated the solution from `.sln` to `.slnx`, with `x86` as its only platform.
+- Migrated the project to the SDK-style format.
 - Split textures by sector; they were previously shared by the whole level.
 - Changed game logic to run at a fixed rate, independent of the frame rate.
 - Migrated the documentation from the original PDF to a Docsify website and updated it.
@@ -39,12 +42,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 ### Fixed
 
 - The character now moves correctly on modern PCs, since game logic no longer depends on the frame rate.
-- Guards' field of view: they saw about 48 degrees to each side instead of the configured 45.
 
 ## [1.0.0.0] - 2012-04-18
 
 Original version developed by Educ.ar S.E. Its source code was recovered and published in this repository on
 2023-05-20.
 
-[Unreleased]: https://github.com/tgc-utn/trafico-de-fauna/compare/1.0.0.0...HEAD
+[Unreleased]: https://github.com/tgc-utn/trafico-de-fauna/compare/1.1.0.0...HEAD
+[1.1.0.0]: https://github.com/tgc-utn/trafico-de-fauna/compare/1.0.0.0...1.1.0.0
 [1.0.0.0]: https://github.com/tgc-utn/trafico-de-fauna/releases/tag/1.0.0.0
