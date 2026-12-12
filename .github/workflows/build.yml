@@ -42,7 +42,7 @@ jobs:
           foreach ($file in $files) { Copy-Item "$dir\$file" installer\DirectX\ }
 
       - name: Build
-        run: msbuild Trafico.De.Fauna.slnx -restore -p:RestorePackagesConfig=true -p:Configuration=Release -p:Platform=x86
+        run: msbuild Trafico.De.Fauna.slnx -restore -p:Configuration=Release -p:Platform=x86
 
       - name: Install NSIS
         if: github.event_name != 'pull_request'

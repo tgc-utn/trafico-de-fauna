@@ -21,11 +21,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ### Changed
 
-- Upgraded from .NET Framework 2.0 to 4.8.1.
-- Migrated from the monolithic `TgcViewer` to the `TGC.Core` 2.5.1 NuGet package.
+- Upgraded from .NET Framework 2.0 to 4.8.
+- Migrated from the monolithic `TgcViewer` to the `TGC.Core` 2.6.1 NuGet package.
 - Turned the game into an application instead of a DLL loaded by the viewer.
 - Moved game code and assets to `src\Trafico.De.Fauna\` (previously `Examples\TraficoFauna\`).
 - Migrated the solution from `.sln` to `.slnx`, with `x86` as its only platform.
+- Migrated the project to the SDK-style format.
 - Split textures by sector; they were previously shared by the whole level.
 - Changed game logic to run at a fixed rate, independent of the frame rate.
 - Migrated the documentation from the original PDF to a Docsify website and updated it.

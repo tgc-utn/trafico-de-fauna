@@ -102,8 +102,6 @@ namespace Trafico.De.Fauna.Model.Menu
             var hudPath = GameModel.instance.gameConfig.menuPath + "HUD\\";
             drawer2D = new Drawer2D(device, gameScreen);
 
-            //Cargar fuente
-            var font = GameFonts.JungleFever(FONT_SIZE, gameScreen);
 
             //Sprite para contador de bananas
             spriteContadorBananas = new GameSprite();
@@ -118,7 +116,7 @@ namespace Trafico.De.Fauna.Model.Menu
                 gameScreen.ToScreen(new Point(BANANAS_LEFT + ICON_SIZE + BANANAS_COUNTER_GAP, COUNTER_TOP));
             textoContadorBananas.Size = gameScreen.ToScreen(new Size(BANANAS_COUNTER_WIDTH, COUNTER_HEIGHT));
             textoContadorBananas.Text = ": 0";
-            textoContadorBananas.changeFont(font);
+            GameFonts.ApplyJungleFever(textoContadorBananas, FONT_SIZE, gameScreen);
 
             //Sprite items animal liberados
             spriteItemAnimal = new GameSprite();
@@ -134,7 +132,7 @@ namespace Trafico.De.Fauna.Model.Menu
                 gameScreen.ToScreen(new Point(width - ITEMS_ANIMAL_COUNTER_RIGHT, COUNTER_TOP));
             textoContadorItemsAnimal.Size = gameScreen.ToScreen(new Size(ITEMS_ANIMAL_COUNTER_WIDTH, COUNTER_HEIGHT));
             textoContadorItemsAnimal.Text = ": 0";
-            textoContadorItemsAnimal.changeFont(font);
+            GameFonts.ApplyJungleFever(textoContadorItemsAnimal, FONT_SIZE, gameScreen);
 
             //Sprite para vidas
             spriteLife = new GameSprite();
@@ -149,7 +147,7 @@ namespace Trafico.De.Fauna.Model.Menu
                 gameScreen.ToScreen(new Point(width / 2 + ICON_SIZE / 2 + LIVES_COUNTER_GAP, COUNTER_TOP));
             textoContadorVidas.Size = gameScreen.ToScreen(new Size(LIVES_COUNTER_WIDTH, COUNTER_HEIGHT));
             textoContadorVidas.Text = ": 0";
-            textoContadorVidas.changeFont(font);
+            GameFonts.ApplyJungleFever(textoContadorVidas, FONT_SIZE, gameScreen);
 
             //Sprite para cuando se agarra una banana
             spriteBananaAgarrada = new GameSprite();
@@ -215,7 +213,7 @@ namespace Trafico.De.Fauna.Model.Menu
                 gameScreen.ToScreen(new Point(SECTOR_NAME_MARGIN, height - SECTOR_NAME_MARGIN));
             textoCurrentSectorName.Size = gameScreen.ToScreen(new Size(SECTOR_NAME_WIDTH, SECTOR_NAME_HEIGHT));
             textoCurrentSectorName.Text = ": 0";
-            textoCurrentSectorName.changeFont(font);
+            GameFonts.ApplyJungleFever(textoCurrentSectorName, FONT_SIZE, gameScreen);
         }
 
         /// <summary>

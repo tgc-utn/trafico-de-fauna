@@ -59,8 +59,7 @@ namespace Trafico.De.Fauna.Model.Dialogs
             //Cuadro de texto
             text2d = new TGCText2D();
             text2d.Color = Color.White;
-            var font = GameFonts.JungleFever(FONT_SIZE, gameScreen);
-            text2d.changeFont(font);
+            GameFonts.ApplyJungleFever(text2d, FONT_SIZE, gameScreen);
             text2d.Position = gameScreen.ToScreen(new Point((int)background.Position.X + TEXT_MARGIN,
                 (int)background.Position.Y + TEXT_TOP));
             text2d.Align = TGCText2D.TextAlign.CENTER;
