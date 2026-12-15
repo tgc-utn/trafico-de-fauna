@@ -12,8 +12,9 @@ we are applying to. Until it is approved, releases remain unsigned.
 
 ## Build and signing process
 
-Releases are built by GitHub Actions from the `main` branch. Third-party files included in the installer keep their
-original signatures (Microsoft's Managed DirectX and DirectX setup) or remain unsigned (BulletSharp).
+Releases are built by GitHub Actions from the `main` branch. Files from other projects included in the installer are
+not signed with this certificate: Microsoft's Managed DirectX and DirectX setup keep their original signatures, and
+the open source libraries BulletSharp and TGC.Core remain unsigned.
 
 ## Privacy policy
 
