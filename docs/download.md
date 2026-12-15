@@ -11,6 +11,8 @@ La última versión del juego. Requiere Windows y
 > El instalador todavía no está firmado digitalmente: Windows puede mostrar una advertencia y, si Smart App Control
 > está activado, lo bloquea.
 
+Ver la [política de firma de código](https://github.com/tgc-utn/trafico-de-fauna/blob/main/CODE_SIGNING_POLICY.md).
+
 ## Versiones anteriores
 
 Todas las versiones publicadas, con sus notas de cambios.

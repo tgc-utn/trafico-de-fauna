@@ -60,6 +60,10 @@ npm i docsify-cli -g
 docsify serve docs
 ```
 
+## Code signing policy
+
+See [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md).
+
 ## License
 
 Copyright 2012 Educ.ar S.E.
