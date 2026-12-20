@@ -4159,7 +4159,7 @@
 			<colors count='3'>88.0 144.0 225.0 </colors>
 			<userProps count='2'>
 				<onlyOnce>true</onlyOnce>
-				<text>Ten cuidado con los Guardias! Si te ven te perseguiran hasta atraparte. Liberate de ellos huyendo a otro nivel!</text>
+				<text>Ten cuidado con los guardias! Si te ven, te perseguirán hasta atraparte. Libérate de ellos huyendo a otro nivel!</text>
 			</userProps>
 		</mesh>
 		<mesh name='PositionDialog_AvisoEscondite' layer='CustomEvents' type='Original' matId='-1' color='[88.0,144.0,225.0]' visibility='1.0' lightmap=''>
@@ -4174,7 +4174,7 @@
 			<colors count='3'>88.0 144.0 225.0 </colors>
 			<userProps count='2'>
 				<onlyOnce>true</onlyOnce>
-				<text>Puedes esconderte de los guardias aganchandote en los arbustos de color azul! Presiona la tecla "alt" para esconderte dentro de los mismos.</text>
+				<text>Puedes esconderte de los guardias agachándote en los arbustos de color azul! Presiona la tecla "alt" para esconderte dentro de ellos.</text>
 			</userProps>
 		</mesh>
 		<mesh name='PositionDialog_AvisLlaveVerde' layer='CustomEvents' type='Original' matId='-1' color='[88.0,144.0,225.0]' visibility='1.0' lightmap=''>
@@ -4189,7 +4189,7 @@
 			<colors count='3'>88.0 144.0 225.0 </colors>
 			<userProps count='2'>
 				<onlyOnce>true</onlyOnce>
-				<text>Utiliza las llaves para liberar a los monos de las celdas correspondientes. El color de la llave indica que tipo de celdas podras liberar. Por ejemplo: La llave "verde" libera a los monos de las jaulas verdes.</text>
+				<text>Utiliza las llaves para liberar a los monos de las celdas correspondientes. El color de la llave indica qué tipo de celdas podrás liberar. Por ejemplo: la llave "verde" libera a los monos de las jaulas verdes.</text>
 			</userProps>
 		</mesh>
 	</meshes>

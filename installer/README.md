@@ -1,4 +1,4 @@
-# Tráfico de Fauna installer
+# Tráfico de fauna installer
 
 The installer is built with [NSIS](https://nsis.sourceforge.io/) from `TraficoFaunaInstaller.nsi`.
 Binaries are not versioned in the repository, so the following must be prepared before building it.

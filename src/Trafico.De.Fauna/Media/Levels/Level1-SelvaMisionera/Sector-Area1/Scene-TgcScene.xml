@@ -3677,7 +3677,7 @@
 			<colors count='3'>88.0 144.0 225.0 </colors>
 			<userProps count='2'>
 				<onlyOnce>true</onlyOnce>
-				<text>Por favor ayudame! Debes encontrar la llave Verde que tienen los cazadores y traerla para abrirme la celda.</text>
+				<text>Por favor, ayúdame! Debes encontrar la llave verde que tienen los cazadores y traerla para abrirme la celda.</text>
 			</userProps>
 		</mesh>
 		<mesh name='Planta_105' layer='SinColision' type='Original' matId='7' color='[225.0,88.0,199.0]' visibility='0' lightmap='lightmap.jpg'>
@@ -3906,7 +3906,7 @@
 			<colors count='3'>88.0 144.0 225.0 </colors>
 			<userProps count='2'>
 				<onlyOnce>true</onlyOnce>
-				<text>Hola! Bienvenido al juego "Trafico de Fauna". Tu objetivo es liberar a todos los monos que se encuentran atrapados en las jaulas. Para desplazarte utiliza las "flechas" del teclado.</text>
+				<text>Hola! Bienvenido al juego "Tráfico de fauna". Tu objetivo es liberar a todos los monos que se encuentran atrapados en las jaulas. Para desplazarte utiliza las "flechas" del teclado.</text>
 			</userProps>
 		</mesh>
 		<mesh name='PositionDialog_AvisoCajas' layer='CustomEvents' type='Original' matId='-1' color='[88.0,144.0,225.0]' visibility='1.0' lightmap=''>
@@ -3936,7 +3936,7 @@
 			<colors count='3'>88.0 144.0 225.0 </colors>
 			<userProps count='2'>
 				<onlyOnce>true</onlyOnce>
-				<text>Ten cuidado con los pozos!. Para "saltar" presionando la tecla "barra espaciadora" cuando te encuentres cerca de un pozo.</text>
+				<text>Ten cuidado con los pozos! Para "saltar", presiona la tecla "barra espaciadora" cuando te encuentres cerca de un pozo.</text>
 			</userProps>
 		</mesh>
 	</meshes>
