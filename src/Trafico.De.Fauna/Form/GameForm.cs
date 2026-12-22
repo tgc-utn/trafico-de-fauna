@@ -39,9 +39,13 @@ namespace Trafico.De.Fauna.Form
     /// </summary>
     public partial class GameForm : System.Windows.Forms.Form
     {
+        private const string IconResource = "Icon.ico";
+
         public GameForm()
         {
             InitializeComponent();
+            //El mismo Icon.ico del exe.
+            Icon = new Icon(typeof(Program), IconResource);
             // TODO: check this.
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.Opaque, true);
         }
@@ -206,6 +210,8 @@ namespace Trafico.De.Fauna.Form
             //Sin antialiasing en el back buffer: todo el 3D se dibuja en el render target de PostProcessEffects, que
             //tiene su propio antialiasing, y al back buffer solo llega el 2D. Ahorra rendimiento sin cambiar la imagen.
             D3DDevice.Instance.MultiSample = MultiSampleType.None;
+
+            D3DDevice.Instance.VSync = GameConfig.vsync;
 
             //Inicio Device
             D3DDevice.Instance.InitializeD3DDevice(panel3D);

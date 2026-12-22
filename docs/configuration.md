@@ -35,7 +35,7 @@ Movimiento y colisiones del mono.
 
 | Tag                               | Por defecto | Qué hace                                                               |
 | --------------------------------- | ----------- | ---------------------------------------------------------------------- |
-| `anguloGolpe`                     | 45          | Cuánto puede desviarse el mono de la caja de bananas para romperla.    |
+| `anguloGolpe`                     | 75          | Cuánto puede desviarse el mono de la caja de bananas para romperla.    |
 | `anguloSalto`                     | 45          | Cuánto puede desviarse el mono de la plataforma siguiente para saltar. |
 | `boundingSphereAgachadoCenterY`   | 10          | Altura del centro de la esfera de colisión, agachado.                  |
 | `boundingSphereCenterY`           | 16          | Altura del centro de la esfera de colisión.                            |
@@ -52,18 +52,17 @@ Movimiento y colisiones del mono.
 | `velocidadRotacion`               | 150         | Giro, en grados por segundo.                                           |
 | `velocidadSalto`                  | 425         | Velocidad al saltar entre plataformas, por segundo.                    |
 
-Aunque `anguloGolpe` y `anguloSalto` digan 45, el margen real es de unos 48 grados: el código lo calcula con `Acos`
-en lugar de `Cos`, así que el valor se parece pero no es exacto. En `anguloGolpe` además depende de la distancia a
-la caja.
-
 ## graficos
 
 | Tag                  | Por defecto | Qué hace                                                         |
 | -------------------- | ----------- | ---------------------------------------------------------------- |
 | `antialiasing`       | 4           | Muestras por pixel del antialiasing: 2, 4 u 8. 0 lo apaga.       |
+| `brillo`             | 1           | Brillo del juego: 1 es el original y 1.2, un 20 % más claro.     |
 | `filtroAnisotropico` | 16          | Nitidez de las texturas vistas en ángulo: de 2 a 16. 0 lo apaga. |
+| `vsync`              | 1           | 1 activa la sincronización vertical: evita la imagen cortada.    |
 
-Si la placa de video no soporta el valor, el juego usa el mayor que soporte.
+Si la placa de video no soporta el valor de `antialiasing` o `filtroAnisotropico`, el juego usa el mayor que soporte.
+`brillo` no cambia el menú ni las pantallas de carga, de fin de juego y de victoria.
 
 ## guardia
 
@@ -83,8 +82,6 @@ Valores comunes a todos los guardias.
 | `velocidadCorrer`             | 180         | Velocidad al perseguir, por segundo.                                       |
 | `velocidadRotacion`           | 200         | Giro al cambiar de dirección, en grados por segundo.                       |
 | `velocidadRotacionVigilancia` | 50          | Giro al vigilar, en grados por segundo.                                    |
-
-Con `anguloVision` pasa lo mismo que con `anguloSalto`: aunque diga 45, el guardia ve unos 48 grados hacia cada lado.
 
 ## keys
 
@@ -108,9 +105,9 @@ dónde arranca el mono: `sectorInicial` y `conectorInicial`. Hoy hay uno solo, `
 
 ## ventana
 
-| Tag    | Por defecto | Qué hace                                              |
-| ------ | ----------- | ----------------------------------------------------- |
-| `modo` | `Original`  | Modo de ventana: `FullScreen`, `Original` o `Window`. |
+| Tag    | Por defecto  | Qué hace                                              |
+| ------ | ------------ | ----------------------------------------------------- |
+| `modo` | `FullScreen` | Modo de ventana: `FullScreen`, `Original` o `Window`. |
 
 - `FullScreen`: pantalla completa sin bordes.
 - `Original`: sin bordes y de 1024x600, como las pantallas de las netbooks.

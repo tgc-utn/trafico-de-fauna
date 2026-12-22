@@ -210,6 +210,10 @@ namespace Trafico.De.Fauna.Model.Bananas
                 //Solo rompe si el personaje esta mirando en un angulo correcto
                 var currentVecRot = mainCharacter.getCurrentVecRot();
                 var dir = TGCVector3.Subtract(meshPos, mainCharacter.CurrentPos);
+                //Sin la altura, porque la caja y el mono no estan a la misma y el mono solo gira en horizontal
+                dir.Y = 0;
+                //Normalizo para que el dot product sea el coseno del angulo y se pueda comparar con anguloGolpe
+                dir.Normalize();
                 var dotAngle = TGCVector3.Dot(currentVecRot, dir);
                 if (dotAngle > GameModel.instance.gameConfig.fisica.anguloGolpeDotValue)
                 {

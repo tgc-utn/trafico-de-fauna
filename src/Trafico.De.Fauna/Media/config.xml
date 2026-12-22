@@ -25,7 +25,7 @@
 		<boundingSphereRadioAgachado>10</boundingSphereRadioAgachado>
 		<boundingSphereDebug>0</boundingSphereDebug>
 		<anguloSalto>45</anguloSalto>
-		<anguloGolpe>45</anguloGolpe>
+		<anguloGolpe>75</anguloGolpe>
 		<frecuenciaSonidoCorrer>0.1</frecuenciaSonidoCorrer>
 		<frecuenciaSonidoCaminar>0.1</frecuenciaSonidoCaminar>
 	</fisica>
@@ -33,8 +33,12 @@
 	<graficos>
 		<!-- Muestras por pixel del antialiasing (2, 4 u 8); 0 lo apaga. -->
 		<antialiasing>4</antialiasing>
+		<!-- Brillo del juego (1 es el original, 1.2 un 20% mas claro). -->
+		<brillo>1</brillo>
 		<!-- Filtro anisotropico (2 a 16, mas es mas nitido); 0 lo apaga. -->
 		<filtroAnisotropico>16</filtroAnisotropico>
+		<!-- Sincronizacion vertical, evita el tearing; 0 la apaga. -->
+		<vsync>1</vsync>
 	</graficos>
 
 	<guardia>
@@ -68,7 +72,7 @@
 
 	<ventana>
 		<!-- Original (sin bordes, 1024x600), Window (con barra de titulo) o FullScreen (pantalla completa) -->
-		<modo>Original</modo>
+		<modo>FullScreen</modo>
 	</ventana>
 
 </config>
