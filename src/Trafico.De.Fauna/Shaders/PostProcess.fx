@@ -71,16 +71,25 @@ sampler RenderTarget = sampler_state
 
 
 //Input del Pixel Shader
-struct PS_INPUT_DEFAULT 
+struct PS_INPUT_DEFAULT
 {
    float2 Texcoord : TEXCOORD0;
 };
 
+float brillo = 1;
+
+//Color de la escena con brillo
+float4 colorEscena( float2 texcoord )
+{
+	float4 color = tex2D( RenderTarget, texcoord );
+	color.rgb *= brillo;
+	return color;
+}
+
 //Pixel Shader
 float4 ps_default( PS_INPUT_DEFAULT Input ) : COLOR0
-{      
-	float4 color = tex2D( RenderTarget, Input.Texcoord );
-	return color;
+{
+	return colorEscena( Input.Texcoord );
 }
 
 
@@ -102,8 +111,8 @@ float scaleFactor = 1;
 
 //Pixel Shader de Oscurecer
 float4 ps_oscurecer( PS_INPUT_DEFAULT Input ) : COLOR0
-{     
-	float4 color = tex2D( RenderTarget, Input.Texcoord );
+{
+	float4 color = colorEscena( Input.Texcoord );
 	
 	float value = ((color.r + color.g + color.b) / 3) * scaleFactor; 
 	color.rgb = color.rgb * (1 - scaleFactor) + value * scaleFactor;
@@ -142,8 +151,8 @@ sampler sampler_alarma = sampler_state
 
 //Pixel Shader de Alarma
 float4 ps_alarma( PS_INPUT_DEFAULT Input ) : COLOR0
-{     
-	float4 color = tex2D( RenderTarget, Input.Texcoord );
+{
+	float4 color = colorEscena( Input.Texcoord );
 	float4 color2 = tex2D( sampler_alarma, Input.Texcoord ) * alarmaScaleFactor;
 	return color + color2;
 }

@@ -36,6 +36,7 @@ namespace Trafico.De.Fauna.Model
         //atributos simples
         public int antialiasing;
         public string basePath;
+        public float brillo;
         public Camara camara;
         public bool debugModeEnabled;
         public int filtroAnisotropico;
@@ -49,6 +50,7 @@ namespace Trafico.De.Fauna.Model
         public string menuPath;
         public string shadersPath;
         public string sonidosPath;
+        public bool vsync;
         public WindowMode windowMode;
 
         public GameConfig(string mediaPath, string fileName, string shaderPath)
@@ -192,7 +194,9 @@ namespace Trafico.De.Fauna.Model
 
             var graficosNode = (XmlElement)root.GetElementsByTagName("graficos")[0];
             antialiasing = int.Parse(graficosNode.GetElementsByTagName("antialiasing")[0].InnerText);
+            brillo = TgcParserUtils.parseFloat(graficosNode.GetElementsByTagName("brillo")[0].InnerText);
             filtroAnisotropico = int.Parse(graficosNode.GetElementsByTagName("filtroAnisotropico")[0].InnerText);
+            vsync = int.Parse(graficosNode.GetElementsByTagName("vsync")[0].InnerText) == 1;
         }
 
         /// <summary>
@@ -247,8 +251,8 @@ namespace Trafico.De.Fauna.Model
 
             public void init()
             {
-                anguloSaltoDotValue = FastMath.Acos(anguloSalto);
-                anguloGolpeDotValue = FastMath.Acos(anguloGolpe);
+                anguloSaltoDotValue = FastMath.Cos(anguloSalto);
+                anguloGolpeDotValue = FastMath.Cos(anguloGolpe);
             }
         }
 
@@ -284,8 +288,8 @@ namespace Trafico.De.Fauna.Model
 
             public void init()
             {
-                radioPerpendicularVision = FastMath.Sin(anguloVision) * distanciaVisual;
-                anguloVisionDotValue = FastMath.Acos(anguloVision);
+                radioPerpendicularVision = FastMath.Tan(anguloVision) * distanciaVisual;
+                anguloVisionDotValue = FastMath.Cos(anguloVision);
             }
         }
 

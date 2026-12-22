@@ -109,6 +109,8 @@ namespace Trafico.De.Fauna.Model.PostProcess
                 throw new Exception("Error al cargar shader. Errores: " + compilationErrors);
             }
 
+            effect.SetValue("brillo", gameConfig.brillo);
+
             //Configurar Technique
             //effect.Technique = "DefaultTechnique";
             effect.Technique = "AlarmaTechnique";

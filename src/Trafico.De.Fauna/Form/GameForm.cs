@@ -207,6 +207,8 @@ namespace Trafico.De.Fauna.Form
             //tiene su propio antialiasing, y al back buffer solo llega el 2D. Ahorra rendimiento sin cambiar la imagen.
             D3DDevice.Instance.MultiSample = MultiSampleType.None;
 
+            D3DDevice.Instance.VSync = GameConfig.vsync;
+
             //Inicio Device
             D3DDevice.Instance.InitializeD3DDevice(panel3D);
 
