@@ -39,9 +39,13 @@ namespace Trafico.De.Fauna.Form
     /// </summary>
     public partial class GameForm : System.Windows.Forms.Form
     {
+        private const string IconResource = "Icon.ico";
+
         public GameForm()
         {
             InitializeComponent();
+            //El mismo Icon.ico del exe.
+            Icon = new Icon(typeof(Program), IconResource);
             // TODO: check this.
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.Opaque, true);
         }
