@@ -1,4 +1,4 @@
-; NSIS - Trafico de Fauna installer
+; NSIS - Tráfico de fauna installer
 
 !if 0x3013000 > "${NSIS_PACKEDVERSION}"
   !error "NSIS 3.13 or higher is required to build this installer!"
@@ -14,7 +14,7 @@ SetCompressor /SOLID lzma
 ;--------------------------------
 ;Definitions
 
-!define APP_NAME "Trafico de Fauna"
+!define APP_NAME "Tráfico de fauna"
 !define APP_ID "TraficoFauna"
 !define APP_EXE "Trafico.De.Fauna.exe"
 !define APP_PUBLISHER "TGC - UTN.BA - Educ.ar"

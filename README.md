@@ -1,4 +1,4 @@
-# 🐒 Tráfico de Fauna
+# 🐒 Tráfico de fauna
 
 3D stealth and rescue game set in the [Misiones rainforest](https://en.wikipedia.org/wiki/Alto_Paran%C3%A1_Atlantic_forests).
 You control a [capuchin monkey](https://en.wikipedia.org/wiki/Black_capuchin) who must avoid the guards, collect

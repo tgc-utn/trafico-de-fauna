@@ -9,6 +9,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 ### Added
 
 - `CODE_SIGNING_POLICY.md`.
+- VSync option in `config.xml`.
+- Brightness option in `config.xml`.
+
+### Changed
+
+- Improved the icon.
+- Game texts.
+- `FullScreen` is the default window mode.
+
+### Fixed
+
+- `anguloGolpe`, `anguloSalto` and `anguloVision` now use the configured angle.
 
 ## [1.1.0.0] - 2026-12-12
 
