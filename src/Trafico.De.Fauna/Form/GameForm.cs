@@ -97,11 +97,11 @@ namespace Trafico.De.Fauna.Form
                 GameConfig = new GameConfig(currentDirectory + Game.Default.MediaDirectory, Game.Default.ConfigFile,
                     currentDirectory + Game.Default.ShadersDirectory);
             }
-            catch (Exception exception)
+            catch (Exception ex)
             {
                 using (var errorWindow = new ErrorWindow())
                 {
-                    errorWindow.showError(exception.Message, exception);
+                    errorWindow.showError(ex.Message, ex);
                 }
                 return;
             }
@@ -139,7 +139,19 @@ namespace Trafico.De.Fauna.Form
             GameScreen.SetGameSize(panel3D.Size);
 
             //Iniciar graficos
-            InitGraphics();
+            try
+            {
+                InitGraphics();
+            }
+            catch (Exception ex)
+            {
+                using (var errorWindow = new ErrorWindow())
+                {
+                    errorWindow.showError(ex.Message, ex);
+                }
+                ShutDown();
+                return;
+            }
             //Si fallo la carga ya se mostro el error y no hay Modelo, no se sigue
             if (!ApplicationRunning)
             {

@@ -17,10 +17,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 - Improved the icon.
 - Game texts.
 - `FullScreen` is the default window mode.
+- Install folder and installer renamed to `TraficoDeFauna`.
 
 ### Fixed
 
 - `anguloGolpe`, `anguloSalto` and `anguloVision` now use the configured angle.
+- Startup errors.
 
 ## [1.1.0.0] - 2026-12-12
 

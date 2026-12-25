@@ -27,7 +27,7 @@ wildlife trafficking, and recovered as an open source project. Learn about its h
 
 ## Installation
 
-Download the `TraficoFaunaInstaller-<version>.exe` installer from
+Download the `TraficoDeFaunaInstaller-<version>.exe` installer from
 [Releases](https://github.com/tgc-utn/trafico-de-fauna/releases), run it and follow the steps. It does not require
 administrator rights, except to install DirectX if needed. It requires
 [.NET Framework 4.8](https://dotnet.microsoft.com/download/dotnet-framework/net48).

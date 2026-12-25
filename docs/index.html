@@ -12,7 +12,7 @@
   <!-- Theme add-on: dark mode following the operating system preference -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@5/dist/themes/addons/core-dark.min.css" media="(prefers-color-scheme: dark)">
 
-  <!-- Branding: game icon, jungle green accent and the designer's concept art on the cover -->
+  <!-- Branding: game icon, jungle green accent and an illustration of the game on the cover -->
   <link rel="icon" href="img/icon.ico">
   <style>
     :root {
@@ -23,7 +23,7 @@
     @media (prefers-color-scheme: dark) {
       :root { --theme-color: #6abf69; }
     }
-    /* White cover text in both modes (the background no longer depends on the mode); the concept art keeps its white background as a card */
+    /* White cover text in both modes (the background no longer depends on the mode) */
     .cover {
       --cover-color: #fff;
       --cover-title-color: #fff;
@@ -35,6 +35,24 @@
       max-height: 33vh;
       border-radius: 12px;
       box-shadow: 0 10px 32px rgba(0, 0, 0, .4);
+    }
+    /* Art page: two images per row, one on narrow screens */
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+    .gallery a { display: block; }
+    /* The sketches have slightly different proportions: same box, aligned to the bottom over their white background */
+    .gallery.sketches img {
+      aspect-ratio: 1;
+      object-fit: contain;
+      object-position: bottom;
+      background: #fff;
+    }
+    @media (max-width: 600px) {
+      .gallery { grid-template-columns: 1fr; }
     }
   </style>
   <script>

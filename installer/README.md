@@ -1,6 +1,6 @@
 # Tráfico de fauna installer
 
-The installer is built with [NSIS](https://nsis.sourceforge.io/) from `TraficoFaunaInstaller.nsi`.
+The installer is built with [NSIS](https://nsis.sourceforge.io/) from `TraficoDeFaunaInstaller.nsi`.
 Binaries are not versioned in the repository, so the following must be prepared before building it.
 
 ## Requirements
@@ -40,15 +40,15 @@ The game only needs `d3dx9_30.dll`, so that `.cab` plus the setup files are enou
 From the `installer` folder:
 
 ```
-"C:\Program Files (x86)\NSIS\makensis.exe" /INPUTCHARSET UTF8 TraficoFaunaInstaller.nsi
+"C:\Program Files (x86)\NSIS\makensis.exe" /INPUTCHARSET UTF8 TraficoDeFaunaInstaller.nsi
 ```
 
-The result is `installer\TraficoFaunaInstaller-<version>.exe`. The version is taken from the compiled executable
+The result is `installer\TraficoDeFaunaInstaller-<version>.exe`. The version is taken from the compiled executable
 (`AssemblyFileVersion` in `src\Trafico.De.Fauna\Properties\AssemblyInfo.cs`).
 
 ## What the installer does
 
-- Installs per user in `%LOCALAPPDATA%\Programs\TraficoFauna`, without administrator rights.
+- Installs per user in `%LOCALAPPDATA%\Programs\TraficoDeFauna`, without administrator rights.
 - Offers to install the DirectX 9 D3DX library only if `d3dx9_30.dll` is missing; that step does ask for
   administrator rights.
 - If .NET Framework 4.8 is missing, it warns and offers to open the download page; it is not bundled.
@@ -65,7 +65,7 @@ self-signed one does not work.
 - **Game binaries:** sign `Trafico.De.Fauna.exe` and the distributed DLLs after building and before generating
   the installer, for example with
   [SignTool](https://learn.microsoft.com/en-us/windows/win32/seccrypto/signtool).
-- **Installer (NSIS):** sign `TraficoFaunaInstaller-<version>.exe` once generated.
+- **Installer (NSIS):** sign `TraficoDeFaunaInstaller-<version>.exe` once generated.
 - **Uninstaller (NSIS):** it is generated at install time, so it must be signed from the script. Since NSIS 3.08
   [`!uninstfinalize`](https://nsis.sourceforge.io/Signing_an_Uninstaller) can be used directly.
 

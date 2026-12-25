@@ -53,7 +53,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with:
-          pattern: TraficoFaunaInstaller-*.exe
+          pattern: TraficoDeFaunaInstaller-*.exe
           merge-multiple: true
 
       - name: Create draft release
@@ -63,5 +63,5 @@ jobs:
           VERSION: ${{ needs.check.outputs.version }}
           NOTES: ${{ needs.check.outputs.notes }}
         run: >-
-          gh release create "$VERSION" TraficoFaunaInstaller-*.exe
+          gh release create "$VERSION" TraficoDeFaunaInstaller-*.exe
           --draft --target "$GITHUB_SHA" --title "$VERSION" --notes "$NOTES"

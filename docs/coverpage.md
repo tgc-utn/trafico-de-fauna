@@ -1,4 +1,4 @@
-![Arte conceptual del mono capuchino, por Otti (2012)](img/art/capuchin-monkey.jpg)
+![El cazador caminando por la selva y el mono capuchino escondido entre las hojas](img/cover.jpg)
 
 # Tráfico de fauna <small>beta</small>
 

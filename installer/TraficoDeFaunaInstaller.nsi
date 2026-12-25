@@ -15,7 +15,7 @@ SetCompressor /SOLID lzma
 ;Definitions
 
 !define APP_NAME "Tráfico de fauna"
-!define APP_ID "TraficoFauna"
+!define APP_ID "TraficoDeFauna"
 !define APP_EXE "Trafico.De.Fauna.exe"
 !define APP_PUBLISHER "TGC - UTN.BA - Educ.ar"
 !define BUILD_DIR "..\src\Trafico.De.Fauna\bin\Release"
@@ -36,7 +36,7 @@ SetCompressor /SOLID lzma
 ;General
 
 Name "${APP_NAME}"
-OutFile "TraficoFaunaInstaller-${APP_VERSION}.exe"
+OutFile "TraficoDeFaunaInstaller-${APP_VERSION}.exe"
 InstallDir "$LOCALAPPDATA\Programs\${APP_ID}"
 InstallDirRegKey HKCU "Software\${APP_ID}" "Install_Dir"
 RequestExecutionLevel user

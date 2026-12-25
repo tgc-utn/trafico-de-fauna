@@ -1,5 +1,6 @@
 - [Introducción](introduction.md)
 - [Arquitectura](architecture.md)
+- [Arte](art.md)
 - [Changelog](changelog.md)
 - [Configuración](configuration.md)
 - [Descargas](download.md)
